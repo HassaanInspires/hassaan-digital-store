@@ -9,7 +9,7 @@ import Markdown from "react-markdown";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { data } = await supabase.from("products").select("title, description").eq("slug", slug).single();
+  const { data } = await supabase.from("products").select("title, description").eq("is_active",true).eq("slug", slug).single();
   if (!data) return { title: "Product Not Found" };
   return { title: `${data.title} | M. Hassaan Khan`, description: data.description };
 }
@@ -25,7 +25,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const { data: dbProduct, error } = await supabase
     .from("products")
     .select("*")
-    .eq("slug", slug)
+    .eq("is_active",true).eq("slug", slug)
     .single();
 
   if (error || !dbProduct) {
@@ -35,8 +35,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const meta = dbProduct.ui_metadata || {};
   const isAffiliate = meta.type === "affiliate";
 
-  // Use the universal variant ID resolution
-  const variantId = dbProduct.lemon_squeezy_variant_id || meta.lemon_variant_id;
+
 
   return (
     <main className="min-h-screen bg-white pt-32 pb-24 px-6 selection:bg-zinc-200 selection:text-zinc-900">
@@ -94,7 +93,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm font-bold text-zinc-950">M. Hassaan Khan</span>
-                    <span className="text-xs text-zinc-500">Principal Architect</span>
+                    <span className="text-xs text-zinc-500">Author</span>
                   </div>
                 </div>
               </div>
@@ -124,7 +123,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                     <span className="text-sm text-zinc-500 font-bold mb-1">USD</span>
                   </div>
                   <p className="text-sm text-emerald-600 font-medium">
-                    {isAffiliate ? "External Referral Partner" : "Lifetime Access & Updates"}
+                    {isAffiliate ? "External Referral Partner" : "Digital download"}
                   </p>
                 </div>
 
@@ -140,7 +139,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                     </a>
                   ) : (
                     <div className="[&>a]:rounded-full [&>a]:py-4 [&>a]:shadow-lg">
-                      <LemonBuyButton variantId={variantId} />
+                      <LemonBuyButton slug={slug} />
                     </div>
                   )}
                 </div>

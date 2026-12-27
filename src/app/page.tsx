@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { StorefrontCatalog } from "@/components/catalog/StorefrontCatalog";
 import { FlatProductCover } from "@/components/ui/FlatProductCover";
-import { Product, PRODUCTS } from "@/data/products";
+
 
 export default async function ConceptThreePage() {
   const { data: products, error } = await supabase
@@ -15,20 +15,11 @@ export default async function ConceptThreePage() {
 
   if (error) console.error("Supabase fetch error:", error.message);
 
-  const initialProducts: any[] = (products && products.length > 0) ? products : PRODUCTS;
-  const allProducts: any[] = initialProducts.length > 1
-    ? initialProducts
-    : [
-        ...initialProducts,
-        ...PRODUCTS.filter(
-          (item: Product) => !initialProducts.some((p: any) => p.slug === item.id || p.id === item.id)
-        ),
-      ];
-
+  const allProducts = products ?? [];
   const anchorEbook =
-    allProducts.find((p: any) => p.slug === "autonomous-systems-architecture" || p.id === "autonomous-systems-architecture") || null;
+    allProducts.find((p) => p.slug === "autonomous-systems-architecture" || p.id === "autonomous-systems-architecture") || null;
   const remainingProducts = allProducts.filter(
-    (p: any) => p.slug !== "autonomous-systems-architecture" && p.id !== "autonomous-systems-architecture"
+    (p) => p.slug !== "autonomous-systems-architecture" && p.id !== "autonomous-systems-architecture"
   );
 
   return (
@@ -36,7 +27,7 @@ export default async function ConceptThreePage() {
       <main className="pt-24 pb-20">
         
         {/* HERO SECTION: Ultra-Premium Apple-Style Landing */}
-        <section className="relative w-full overflow-hidden flex flex-col items-center justify-center text-center min-h-[85vh] pt-32 pb-32 border-b border-zinc-100">
+        <section className="relative w-full overflow-hidden flex flex-col items-center justify-center text-center min-h-[80vh] pt-32 pb-16 border-b border-zinc-100">
           
           {/* Glassmorphic Background Elements */}
           <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-60 -z-20" />
@@ -47,58 +38,41 @@ export default async function ConceptThreePage() {
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-100 fill-mode-both inline-flex items-center gap-2 px-4 py-1.5 bg-white/80 backdrop-blur-md border border-zinc-200/60 rounded-full shadow-sm mb-8 relative z-10">
             <span className="w-1.5 h-1.5 bg-zinc-900 rounded-full animate-pulse" />
             <span className="font-sans text-xs font-bold tracking-tight text-zinc-600">
-              Storefront 2026
+              HK · Digital learning tools
             </span>
           </div>
 
-          <h1 className="animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200 fill-mode-both font-sans text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] max-w-5xl relative z-10">
+          <h1 className="animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200 fill-mode-both font-sans text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.9] max-w-5xl relative z-10">
             <span className="bg-gradient-to-br from-zinc-950 via-zinc-800 to-zinc-500 bg-clip-text text-transparent">
-              Engineered for clarity.
+              Build reliable agents.
             </span>
             <br/>
             <span className="text-zinc-950">
-              Built for leverage.
+              Practice the hard calls.
             </span>
           </h1>
 
           <p className="animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-300 fill-mode-both mt-8 font-sans text-lg md:text-xl text-zinc-600 max-w-2xl leading-relaxed relative z-10">
-            Curated architectural blueprints, production component engines, and high-performance infrastructure by Muhammad Hassaan Khan.
+            Explore hands-on digital workbooks and developer resources by Muhammad Hassaan Khan. Start with two free scenarios from the Agent Reliability Lab.
           </p>
 
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-500 fill-mode-both mt-12 flex flex-col items-center gap-6 relative z-10">
             <div className="flex flex-col sm:flex-row items-center gap-4">
-              {anchorEbook && (
-                <Link 
-                  href={`/products/${anchorEbook.slug}`}
+              <Link
+                  href="/agent-lab"
                   className="group px-8 py-4 bg-zinc-950 hover:bg-zinc-800 text-white font-sans text-sm font-semibold rounded-full flex items-center gap-3 transition-all shadow-xl hover:shadow-2xl hover:shadow-zinc-900/20 hover:-translate-y-0.5"
                 >
-                  Explore Anchor Release
+                  Explore Agent Reliability Lab
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
-              )}
               <a 
-                href="#catalog"
+                href="/catalog"
                 className="px-8 py-4 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-900 font-sans text-sm font-semibold rounded-full transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
               >
                 Browse Catalog
               </a>
             </div>
 
-            {/* Micro Trust Signal directly under CTA */}
-            <div className="flex items-center gap-4 mt-2">
-              <div className="flex -space-x-2">
-                {[1,2,3,4,5].map((i) => (
-                  <div key={i} className="w-7 h-7 rounded-full border-2 border-white bg-zinc-200 flex items-center justify-center overflow-hidden">
-                    {/* Placeholder for avatars, using a generic silhouette or initial */}
-                    <span className="text-[9px] font-bold text-zinc-400">{i}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-col text-left">
-                <span className="text-xs font-bold text-zinc-800">Trusted by 5,000+ engineers</span>
-                <span className="text-[10px] text-zinc-500 font-medium">Lifetime Access • Encrypted Delivery</span>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -126,11 +100,11 @@ export default async function ConceptThreePage() {
                 <div className="space-y-3 pt-4">
                   <div className="flex items-center gap-3 text-sm font-medium text-zinc-800">
                     <CheckCircle2 className="w-5 h-5 text-zinc-400" />
-                    Zero-loss state machine workflows
+                    State machine workflows
                   </div>
                   <div className="flex items-center gap-3 text-sm font-medium text-zinc-800">
                     <CheckCircle2 className="w-5 h-5 text-zinc-400" />
-                    Server-side DRM watermark protection
+                    Next.js and Supabase examples
                   </div>
                 </div>
                 <div className="pt-6 flex items-center gap-6">

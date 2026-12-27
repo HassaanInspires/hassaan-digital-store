@@ -75,7 +75,7 @@ export default async function RootLayout({
                   HASSAAN<br/>KHAN.
                 </h2>
                 <p className="mt-4 font-mono text-[10px] font-bold tracking-widest uppercase text-zinc-400">
-                  Principal Architect · Digital Storefront
+                  Developer resources · Digital Storefront
                 </p>
               </div>
               <div className="flex flex-col gap-3 font-sans text-sm font-bold text-zinc-400 text-right">
@@ -91,6 +91,7 @@ export default async function RootLayout({
               </div>
               <div className="flex items-center gap-6 text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-500">
                 <Link className="hover:text-white transition-colors" href="/privacy">Privacy</Link>
+                <Link className="hover:text-white transition-colors" href="/refunds">Refunds</Link>
                 <Link className="hover:text-white transition-colors" href="/terms">Terms</Link>
               </div>
             </div>

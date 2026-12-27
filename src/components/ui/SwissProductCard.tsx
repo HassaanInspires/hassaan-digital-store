@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { FlatProductCover } from "./FlatProductCover";
-import { LemonBuyButton } from "../checkout/LemonBuyButton";
+
 
 export function SwissProductCard({ product }: { product: any }) {
   const meta = product.ui_metadata || {};
@@ -81,7 +81,7 @@ export function SwissProductCard({ product }: { product: any }) {
           </div>
           
           <div className="w-32 [&>a]:rounded-full">
-            <LemonBuyButton variantId={meta.lemon_variant_id || product.lemon_variant_id} />
+            <Link href={`/products/${slug}`} className="block text-center py-3 text-sm bg-zinc-950 text-white">View details</Link>
           </div>
         </div>
       </div>

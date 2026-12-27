@@ -1,29 +1,39 @@
 "use client";
-import React from "react";
-import { Lock } from "lucide-react";
+import {useState} from "react";
 
-interface LemonBuyButtonProps {
-  variantId?: string;
-}
-
-export function LemonBuyButton({ variantId }: LemonBuyButtonProps) {
-  if (variantId) {
-    return (
-      <a
-        href={`https://store.muhammadhassaankhan.com/checkout/buy/${variantId}`}
-        className="lemonsqueezy-button flex items-center justify-center gap-2 w-full bg-zinc-950 hover:bg-zinc-800 text-white py-3.5 px-4 rounded-full text-xs font-bold tracking-widest uppercase shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all"
-      >
-        <Lock className="w-3.5 h-3.5 text-zinc-400" />
-        Secure Checkout
-      </a>
-    );
+type Checkout = { url: string; test: boolean };
+type LemonWindow = Window & { LemonSqueezy?: { Url: { Open: (url:string)=>void } } };
+export function LemonBuyButton({slug}:{slug:string}) {
+  const [busy,setBusy]=useState(false);
+  const [message,setMessage]=useState("");
+  const [checkout,setCheckout]=useState<Checkout|null>(null);
+  async function check() {
+    setBusy(true);
+    setMessage("");
+    try {
+      const response=await fetch("/api/checkout?slug="+encodeURIComponent(slug),{cache:"no-store"});
+      if(response.status===404) {
+        setMessage("Prelaunch · Card payments are not open yet. No order was placed.");
+        return;
+      }
+      if(!response.ok) throw Error();
+      setCheckout(await response.json());
+    } catch {setMessage("Checkout is unavailable. Please try again later.");}
+    finally {setBusy(false);}
   }
-  return (
-    <button
-      disabled
-      className="flex items-center justify-center gap-2 w-full bg-zinc-100/80 border border-zinc-200/60 text-zinc-400 py-3.5 px-4 rounded-full text-xs font-bold tracking-widest uppercase shadow-none cursor-not-allowed transition-all"
-    >
-      Coming Soon
+  function pay(){
+    if(!checkout)return;
+    const api=(window as LemonWindow).LemonSqueezy;
+    if(!api){setMessage("The checkout window could not load. Please refresh or try another browser.");return;}
+    try {api.Url.Open(checkout.url);}
+    catch {setMessage("Could not open checkout. Please refresh and try again.");}
+  }
+  return <div className="space-y-3">
+    {checkout?.test && <p className="text-amber-900 font-semibold">Test mode only · No real charges. Use test cards only.</p>}
+    <button type="button" disabled={busy} onClick={checkout?pay:check}
+      className="w-full rounded-full bg-zinc-950 px-6 py-4 text-white font-semibold hover:bg-emerald-900 cursor-pointer disabled:opacity-60">
+      {busy?"Checking…":checkout?(checkout.test?"Open test checkout":"Pay by card"):"Check availability"}
     </button>
-  );
+    <p role="status" className="text-sm leading-relaxed text-zinc-600">{message}</p>
+  </div>;
 }
