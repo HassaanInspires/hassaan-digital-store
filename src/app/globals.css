@@ -100,7 +100,7 @@ body{background:#fafaf7;color:#171715}
 .hk-book span{font-size:2.65cqw;font-weight:550}
 .hk-print{fill:currentColor;display:block;width:100%}
 .hk-book .hk-print{width:123%;margin-left:-11%}
-.hk-stamp{position:absolute;right:4%;top:6%;width:20%;transform:rotate(12deg)}
+.hk-stamp{position:absolute;right:4%;top:6%;width:18%;transform:rotate(12deg)}
 .hk-shop{padding-bottom:76px}
 .hk-row{justify-content:space-between;margin:38px 0 20px}
 .hk-row h2{font-weight:650;font-size:36px;letter-spacing:-.055em}

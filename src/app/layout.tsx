@@ -18,6 +18,7 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
+export const revalidate=900;
 export const metadata: Metadata = {
   title: "Hassaan Supply · Muhammad Hassaan Khan",
   description:

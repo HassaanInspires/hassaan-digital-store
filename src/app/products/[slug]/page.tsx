@@ -1,48 +1,43 @@
+import Markdown from "react-markdown";
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { supabase } from "@/lib/supabase";
+import {getPublished} from "@/lib/shop";
+export const revalidate=900;
 import { FlatProductCover } from "@/components/ui/FlatProductCover";
 import { LemonBuyButton } from "@/components/checkout/LemonBuyButton";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
-import Markdown from "react-markdown";
+
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { data } = await supabase.from("products").select("title, description").eq("is_active",true).eq("slug", slug).single();
+  const data=(await getPublished()).rows.find(p=>p.slug===slug);
   if (!data) return { title: "Product Not Found" };
   return { title: `${data.title} | M. Hassaan Khan`, description: data.description };
 }
 
 export async function generateStaticParams() {
-  const { data: products } = await supabase.from("products").select("slug").eq("is_active", true);
+  const {rows:products}=await getPublished();
   return (products || []).map((product) => ({ slug: product.slug }));
 }
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   
-  const { data: dbProduct, error } = await supabase
-    .from("products")
-    .select("*")
-    .eq("is_active",true).eq("slug", slug)
-    .single();
-
-  if (error || !dbProduct) {
-    notFound();
-  }
-
+  const {rows,preview}=await getPublished();
+  const dbProduct=rows.find(p=>p.slug===slug);
+  if(!dbProduct) notFound();
   const meta = dbProduct.ui_metadata || {};
   const isAffiliate = meta.type === "affiliate";
 
 
 
   return (
-    <main className="min-h-screen bg-white pt-32 pb-24 px-6 selection:bg-zinc-200 selection:text-zinc-900">
+    <main className="min-h-screen bg-white pt-8 pb-24 px-6 selection:bg-zinc-200 selection:text-zinc-900">
       <div className="max-w-7xl mx-auto">
         <Link className="group inline-flex items-center gap-2 text-sm font-bold text-zinc-950 mb-12" href="/">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Back to Hub
+          Back to store
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
@@ -55,14 +50,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             />
             
             <article className="prose prose-zinc lg:prose-lg prose-headings:font-black prose-a:text-blue-600 hover:prose-a:text-blue-500 max-w-none text-zinc-600">
-              {dbProduct.content_markdown ? (
-                <Markdown>{dbProduct.content_markdown}</Markdown>
-              ) : (
-                <>
-                  <h2>Overview</h2>
-                  <p className="leading-relaxed whitespace-pre-wrap">{dbProduct.description}</p>
-                </>
-              )}
+              {dbProduct.content_markdown ? <Markdown>{dbProduct.content_markdown}</Markdown> : <>
+              <h2>Overview</h2>
+              <p className="leading-relaxed whitespace-pre-wrap">{dbProduct.description}</p></>}
             </article>
           </div>
 
@@ -123,7 +113,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                     <span className="text-sm text-zinc-500 font-bold mb-1">USD</span>
                   </div>
                   <p className="text-sm text-emerald-600 font-medium">
-                    {isAffiliate ? "External Referral Partner" : "Digital download"}
+                    {isAffiliate ? "External resource" : "Digital download"}
                   </p>
                 </div>
 
@@ -135,11 +125,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                       rel="noopener noreferrer"
                       className="block w-full text-center bg-zinc-950 hover:bg-zinc-800 text-white py-4 px-6 rounded-full text-sm font-semibold transition-all shadow-lg"
                     >
-                      Access Partner Deal
+                      Visit provider
                     </a>
                   ) : (
                     <div className="[&>a]:rounded-full [&>a]:py-4 [&>a]:shadow-lg">
-                      <LemonBuyButton slug={slug} />
+                      {preview ? <p>Preview only · Ordering is unavailable.</p> : <LemonBuyButton slug={slug} />}
                     </div>
                   )}
                 </div>

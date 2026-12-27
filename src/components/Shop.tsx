@@ -18,7 +18,7 @@ function Hero(){return <section className="hk-hero">
  <p>Hands-on workbooks, guides and templates<br className="hidden sm:block"/> by Muhammad Hassaan Khan.</p>
  <a className="hk-dark" href="/agent-lab">Explore Agent Reliability Lab</a></div>
  <div className="hk-art" aria-hidden="true">
- <div className="hk-book"><b>Tools</b><Print n={0}/><span>Permissions guide</span></div>
+ <div className="hk-book"><b>Tools</b><Print n={0}/><span>Guide</span></div>
  <div className="hk-book"><b>Agents</b><Print n={2}/><span>Reliability Lab</span></div>
  <svg className="hk-stamp" viewBox="-100 -100 200 200"><g fill="#ff6a3f"><Burst n={18}/></g><path d="M-23 -35v24M23 -35v24M-45 9Q0 80 45 9" stroke="black" strokeWidth="7" strokeLinecap="round" fill="none"/></svg>
  </div>
@@ -49,14 +49,14 @@ export function Header({items}:{items:Item[]}){
  <div className="hk-row"><h2>{mode}</h2><button aria-label="Close" onClick={()=>dialog.current?.close()}><X/></button></div>
  {mode==='Menu'?<div className="grid gap-5 py-6">{links}</div>:<>
  {!selected.length&&<p className="py-6">{mode==='Cart'?'Your cart is empty.':'Use the heart on a product to save it here.'}</p>}
- {selected.map(x=><div key={x.href} className="flex gap-3 items-center border-b border-zinc-200 py-5"><a href={x.href} download={x.href.includes('.')||undefined} className="underline mr-auto">{x.title}</a>{x.price?'$'+x.price:'Free'}<button aria-label={'Remove '+x.title} onClick={()=>group.change(x.href)}><X size={18}/></button></div>)}
+ {selected.map(x=><div key={x.href} className="flex gap-3 items-center border-b border-zinc-200 py-5"><a href={x.href} download={x.href.includes('.')||undefined} className="underline mr-auto">{x.title}</a>{x.price?'$'+x.price:x.kind==='Resources'?'External':'Free'}<button aria-label={'Remove '+x.title} onClick={()=>group.change(x.href)}><X size={18}/></button></div>)}
  {mode==='Cart'&&selected.length?<><p className="py-4">Subtotal · ${selected.reduce((a,x)=>a+x.price,0)} USD</p><a href="/agent-lab#purchase" onClick={()=>dialog.current?.close()} className="hk-dark">Review availability</a></>:<a className="hk-dark mt-4" href="/catalog">Browse products</a>}
  </>}
  </dialog></header>
 }
 export function Shop({items,home=false}:{items:Item[],home?:boolean}){
  const [cat,setCat]=useState('All'),[q,setQ]=useState(''),[sort,setSort]=useState('Featured'),saved=useList('hkSaved')
- const shown=items.filter(x=>(cat==='All'||x.kind===cat||cat==='Free'&&!x.price)&&(x.title+' '+x.format+' '+x.kind).toLowerCase().includes(q.trim().toLowerCase()))
+ const shown=items.filter(x=>(cat==='All'||x.kind===cat||cat==='Free'&&!x.price&&x.kind!=='Resources')&&(x.title+' '+x.format+' '+x.kind).toLowerCase().includes(q.trim().toLowerCase()))
  if(sort!=='Featured')shown.sort((a,b)=>(sort==='Lowest price'?1:-1)*(a.price-b.price))
  return <main className="hk-wrap hk-shop">{home&&<Hero/>}
  <div className="hk-row"><h2>{cat==='All'?'All products':cat}</h2><label className="hk-pill"><Search size={17}/><input aria-label="Search products" placeholder="Search products" type="search" value={q} onChange={e=>setQ(e.target.value)}/></label></div>
@@ -66,7 +66,7 @@ export function Shop({items,home=false}:{items:Item[],home?:boolean}){
  const id=items.indexOf(x),active=saved.list.includes(x.href),file=x.href.includes('.')
  return <article key={x.href}><a href={x.href} download={file||undefined}>
  <div className={'hk-thumb hk-c'+id%3}><Print n={id}/></div>
- <div className="flex justify-between gap-3 font-semibold mt-4 text-lg tracking-tight"><span>{x.title}</span><span>{x.price?'$'+x.price:'Free'}</span></div>
+ <div className="flex justify-between gap-3 font-semibold mt-4 text-lg tracking-tight"><span>{x.title}</span><span>{x.price?'$'+x.price:x.kind==='Resources'?'External':'Free'}</span></div>
  <span className="flex items-center gap-2 text-sm text-zinc-600 mt-1">{file&&<Download size={16}/>}{x.format}</span></a>
  <button aria-pressed={active} aria-label={'Save '+x.title} className="hk-save" onClick={()=>saved.change(x.href)}><Heart fill={active?'currentColor':'none'} size={19}/></button></article>
  })}</div>

@@ -28,9 +28,9 @@ export default function Lab(){
      <a className="rounded-full px-5 py-3 bg-[#e4e4ff] font-semibold text-zinc-950" href="/agent-lab-sample.html">Try two free cases</a>
      <a download href="/agent-lab-sample.html" className="underline underline-offset-4">Download sample</a>
     </div>
-    <div className="flex justify-between items-center border-t border-zinc-200 pt-4"><strong id="purchase" className="text-xl">$9 USD · Once</strong><BagButton/></div>
+    <div className="flex justify-between items-center border-t border-zinc-200 pt-4"><strong id="purchase" className="text-xl">$9 USD</strong><BagButton/></div>
     <LemonBuyButton slug="agent-reliability-lab"/>
-    <p className="text-sm text-zinc-600">When available, Lemon Squeezy handles card payment and sends a receipt with download access. <Link className="underline" href="/refunds">Refunds and support</Link></p>
+    <p className="text-sm text-zinc-600">One-time payment. When available, Lemon Squeezy handles checkout and sends a receipt with download access. <Link className="underline" href="/refunds">Refunds and support</Link></p>
    </div>
   </div>
  </main>
