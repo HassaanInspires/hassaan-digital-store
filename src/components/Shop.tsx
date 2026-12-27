@@ -10,7 +10,10 @@ function Burst({n=13}:{n?:number}){
 }
 function Print({n}:{n:number}){
  return <svg viewBox="-300 -210 600 420" aria-hidden="true" className="hk-print">
- {n%3===0?Array.from({length:13},(_,i)=><ellipse key={i} rx="34" ry="108" cy="-74" transform={`rotate(${360*i/13})`}/>):n%3===1?<g><path d="M-174 -130h348v260h-348z" fill="none" stroke="currentColor" strokeWidth="7" rx="12"/>{[0,1,2,3].map(i=><g key={i}><rect x="-143" y={-96+i*55} width="26" height="26" rx="6"/><rect x="-94" y={-90+i*55} width={222-i*27} height="14" rx="7"/></g>)}</g>:Array.from({length:25},(_,i)=><ellipse key={i} rx="93" ry="164" strokeWidth="5" fill="none" stroke="currentColor" transform={`rotate(${i*7}) translate(79 0)`}/>)}
+ {n===3 ? Array.from({length:10},(_,i)=><rect key={i} x={-155+i*10} y={-155+i*10} width={310-i*20} height={310-i*20} rx="26" transform={`rotate(${i*5})`} fill="none" stroke="currentColor" strokeWidth="6"/>)
+ :n===4 ? Array.from({length:5},(_,i)=><rect key={i} x={-165+i*40} y={-90-i*12} width="180" height="235" rx="26" transform="rotate(13)" fill="#ffffff30" stroke="white" strokeWidth="3"/>)
+ :n===5 ? Array.from({length:7},(_,i)=><ellipse key={i} cy={i*37-111} rx="147" ry="62" stroke="currentColor" strokeWidth="7" fill="#c8eaff"/>)
+ :n%3===0?Array.from({length:13},(_,i)=><ellipse key={i} rx="34" ry="108" cy="-74" transform={`rotate(${360*i/13})`}/>):n%3===1?<g><path d="M-174 -130h348v260h-348z" fill="none" stroke="currentColor" strokeWidth="7" rx="12"/>{[0,1,2,3].map(i=><g key={i}><rect x="-143" y={-96+i*55} width="26" height="26" rx="6"/><rect x="-94" y={-90+i*55} width={222-i*27} height="14" rx="7"/></g>)}</g>:Array.from({length:25},(_,i)=><ellipse key={i} rx="93" ry="164" strokeWidth="5" fill="none" stroke="currentColor" transform={`rotate(${i*7}) translate(79 0)`}/>)}
  </svg>
 }
 function Hero(){return <section className="hk-hero">
@@ -65,7 +68,7 @@ export function Shop({items,home=false}:{items:Item[],home?:boolean}){
  <div className="hk-grid">{shown.map(x=>{
  const id=items.indexOf(x),active=saved.list.includes(x.href),file=x.href.includes('.')
  return <article key={x.href}><a href={x.href} download={file||undefined}>
- <div className={'hk-thumb hk-c'+id%3}><Print n={id}/></div>
+ <div className={'hk-thumb hk-c'+id%6}><Print n={id}/></div>
  <div className="flex justify-between gap-3 font-semibold mt-4 text-lg tracking-tight"><span>{x.title}</span><span>{x.price?'$'+x.price:x.kind==='Resources'?'External':'Free'}</span></div>
  <span className="flex items-center gap-2 text-sm text-zinc-600 mt-1">{file&&<Download size={16}/>}{x.format}</span></a>
  <button aria-pressed={active} aria-label={'Save '+x.title} className="hk-save" onClick={()=>saved.change(x.href)}><Heart fill={active?'currentColor':'none'} size={19}/></button></article>

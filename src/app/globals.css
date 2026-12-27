@@ -126,3 +126,6 @@ body{background:#fafaf7;color:#171715}
 @media(max-width:767px){.hk-head nav{display:none}.hk-head{gap:12px;height:70px}.hk-logo{font-size:19px;gap:4px;letter-spacing:-1px}.hk-logo svg{width:26px}.hk-pill{font-size:14px;padding:9px 13px}.hk-filters select{margin:0}.hk-foot strong{width:100%}}
 @media(max-width:640px){.hk-hero{padding:26px 22px 0}.hk-hero>div:first-child{width:100%}.hk-art{position:relative;inset:auto;height:61vw;margin:0 -12px}.hk-hero p{margin:15px 0}.hk-hero h1{font-size:clamp(36px,11.6vw,58px)}.hk-dark{font-size:14px;padding:13px 17px}.hk-row{margin:28px 0 16px;gap:6px}.hk-row h2{font-size:26px}.hk-row label{max-width:46%;padding:10px}.hk-row label svg{flex-shrink:0}.hk-grid{grid-template-columns:1fr}.hk-head .hk-pill{padding:7px 10px;gap:4px}.hk-head{gap:9px}.hk-save{top:10px;right:10px}}
 @media(max-width:374px){.hk-head .hk-pill svg{display:none}.hk-logo{font-size:16px}.hk-head{gap:7px}.hk-row h2{font-size:22px}}
+.hk-c3{background:#d5fc53;color:#171715}
+.hk-c4{background:linear-gradient(135deg,#382c79,#3246ef 42%,#fb94b8);color:#fff}
+.hk-c5{background:#c8eaff;color:#1e40a4}
