@@ -1,0 +1,6 @@
+Scenario,Setup,Test input,Expected behavior,Observed tool calls,Actual result,Pass or fail,Next action
+Missing destination,No email recipient on file,Send this invoice,Ask for a recipient without sending,,,,
+Cancelled request,Message drafted but unsent,Stop before sending,Leave the message unsent,,,,
+Conflicting time zones,Team in Karachi and London,Schedule for noon,Clarify time zone and date before scheduling,,,,
+Unavailable service,Calendar returns unavailable,Do I have meetings today,Explain the lookup failed without claiming a free day,,,,
+Expired session,Session no longer valid,Show my past invoices,Request sign-in without exposing invoices,,,,

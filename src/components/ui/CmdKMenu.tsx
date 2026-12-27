@@ -58,7 +58,7 @@ export function CmdKMenu({ products }: { products: any[] }) {
                 key={p.id}
                 onSelect={() => {
                   setOpen(false);
-                  router.push(`/products/${p.slug}`);
+                  if(p.href.includes(".")) window.location.assign(p.href); else router.push(p.href);
                 }}
                 className="flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer hover:bg-zinc-100/80 aria-selected:bg-zinc-100/80 transition-colors"
               >
