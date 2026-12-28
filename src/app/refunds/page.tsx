@@ -1,5 +1,5 @@
 import { Policy } from "@/components/Policy";
-export const metadata = { title: "Refund Policy · Hassaan Supply" };
+export const metadata = { title: "Refund Policy · Hassaan Editions" };
 export default function Refunds() {
   return (
     <Policy page="refunds">

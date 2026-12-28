@@ -3,7 +3,7 @@ import { getItems } from "@/lib/shop";
 import { Poster } from "@/components/Shop";
 import { items } from "@/lib/items";
 export const metadata = {
-  title: "Pricing · Hassaan Supply",
+  title: "Pricing · Hassaan Editions",
   description:
     "Compare the free resources and the $9 Agent Reliability Lab workbook.",
 };
@@ -12,7 +12,7 @@ export default async function Pricing() {
   const lab = products.find((x) => x.href === "/agent-lab");
   return (
     <main className="hk-wrap priceSheet">
-      <small>HASSAAN SUPPLY / PRICING</small>
+      <small>HASSAAN EDITIONS / PRICING</small>
       <h1>Pricing</h1>
       <p>
         Start with the free resources. The full workbook will be available for a
@@ -71,8 +71,9 @@ export default async function Pricing() {
       <div className="priceNote">
         <h2>Before you buy</h2>
         <p>
-          Paid checkout is closed. When sales open, the checkout will show the
-          final total, including any applicable taxes, before you pay. Digital
+          Paid sales open after checkout is ready. You can try the free resources today.
+          At checkout, you will see the final total, including any applicable taxes,
+          before you pay. Digital
           files are delivered electronically after payment confirmation.
         </p>
         <nav>
@@ -80,6 +81,7 @@ export default async function Pricing() {
           <a href="/terms">Terms of Service</a>
           <a href="/privacy">Privacy Policy</a>
           <a href="/refunds">Refund Policy</a>
+          <a href="/contact">Contact support</a>
         </nav>
       </div>
     </main>

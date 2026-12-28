@@ -30,12 +30,12 @@ export function Policy({
         ))}
       </nav>
       <h1>{policies.find((p) => p[0] === page)?.[1]}</h1>
-      <small>Hassaan Supply · Updated 28 December 2026</small>
+      <small>Hassaan Editions · Updated 28 December 2026</small>
       {children}
       <aside className="supportCard">
         <b>Questions about this policy?</b>
         <p>
-          Contact Muhammad Hassaan Khan, the sole proprietor of Hassaan Supply,
+          Contact Muhammad Hassaan Khan, the sole proprietor of Hassaan Editions,
           in Pakistan.
         </p>
         <a href="mailto:support@muhammadhassaankhan.com">

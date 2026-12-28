@@ -105,7 +105,7 @@ export function Poster({ id }: { id: number }) {
   return (
     <div className={"poster cover" + id} aria-hidden="true">
       <div className="book">
-        <span>HS &nbsp; / &nbsp; 0{id + 1}</span>
+        <span>HE &nbsp; / &nbsp; 0{id + 1}</span>
         <b>
           {
             [
@@ -237,7 +237,7 @@ export function Header({
     <header className="hk-head hk-wrap">
       <Link href="/" className="hk-logo">
         <Mark />
-        Hassaan Supply
+        Hassaan Editions
       </Link>
       <nav>{links}</nav>
       <button

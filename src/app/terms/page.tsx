@@ -1,10 +1,10 @@
 import { Policy } from "@/components/Policy";
-export const metadata = { title: "Terms of Service · Hassaan Supply" };
+export const metadata = { title: "Terms of Service · Hassaan Editions" };
 export default function Terms() {
   return (
     <Policy page="terms">
       <p>
-        Muhammad Hassaan Khan operates Hassaan Supply as a sole proprietor in
+        Muhammad Hassaan Khan operates Hassaan Editions as a sole proprietor in
         Pakistan. These terms cover use of this store and its digital learning
         materials. You can read and download free resources now. Paid sales have
         not opened.

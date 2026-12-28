@@ -1,6 +1,6 @@
 import { Save } from "@/components/Session";
 import { readFileSync } from "node:fs";
-export const metadata = { title: "Agent Test Planner · Hassaan Supply" };
+export const metadata = { title: "Agent Test Planner · Hassaan Editions" };
 export default function Planner() {
   const rows = readFileSync("public/agent-test-planner.csv", "utf8")
     .trim()

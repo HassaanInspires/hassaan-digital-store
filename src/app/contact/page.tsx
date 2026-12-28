@@ -1,4 +1,4 @@
-export const metadata = { title: "Contact · Hassaan Supply" };
+export const metadata = { title: "Contact · Hassaan Editions" };
 export default function Contact() {
   return (
     <main className="paper copy">

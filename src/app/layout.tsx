@@ -21,12 +21,12 @@ const playfair = Playfair_Display({
 
 export const revalidate = 900;
 export const metadata: Metadata = {
-  title: "Hassaan Supply · Muhammad Hassaan Khan",
+  title: "Hassaan Editions · Muhammad Hassaan Khan",
   description:
     "Digital workbooks, templates and developer guides by Muhammad Hassaan Khan.",
   metadataBase: new URL("https://store.muhammadhassaankhan.com"),
   openGraph: {
-    title: "Hassaan Supply · Muhammad Hassaan Khan",
+    title: "Hassaan Editions · Muhammad Hassaan Khan",
     description:
       "Digital workbooks, templates and developer guides by Muhammad Hassaan Khan.",
     url: "https://store.muhammadhassaankhan.com",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hassaan Supply · Muhammad Hassaan Khan",
+    title: "Hassaan Editions · Muhammad Hassaan Khan",
     description:
       "Digital workbooks, templates and developer guides by Muhammad Hassaan Khan.",
     creator: "@HassaanInspires",
@@ -74,7 +74,7 @@ export default async function RootLayout({
         </Session>
         <footer className="hk-wrap hk-foot">
           <strong>
-            © {new Date().getFullYear()} Hassaan Supply · Operated by Muhammad
+            © {new Date().getFullYear()} Hassaan Editions · Operated by Muhammad
             Hassaan Khan
           </strong>
           <Link href="/pricing">Pricing</Link>

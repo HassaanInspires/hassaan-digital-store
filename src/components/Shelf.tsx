@@ -20,7 +20,7 @@ export function Shelf({
   );
   return (
     <main className="paper copy">
-      <small>HASSAAN SUPPLY / {view.toUpperCase()}</small>
+      <small>HASSAAN EDITIONS / {view.toUpperCase()}</small>
       <h1>{library ? "My library" : bag ? "Your cart" : "Favorites"}</h1>
       {library ? (
         <p>

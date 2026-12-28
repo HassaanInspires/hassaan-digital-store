@@ -8,7 +8,7 @@ export default function Account() {
     [busy, working] = useState(false);
   return (
     <main className="paper copy">
-      <small>HASSAAN SUPPLY / ACCOUNT</small>
+      <small>HASSAAN EDITIONS / ACCOUNT</small>
       <h1>{user ? "Your account" : "Keep your place."}</h1>
       {!ready ? (
         <p>Checking your session…</p>

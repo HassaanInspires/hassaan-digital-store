@@ -1,10 +1,10 @@
 import { Policy } from "@/components/Policy";
-export const metadata = { title: "Privacy Policy · Hassaan Supply" };
+export const metadata = { title: "Privacy Policy · Hassaan Editions" };
 export default function Privacy() {
   return (
     <Policy page="privacy">
       <p>
-        Muhammad Hassaan Khan operates Hassaan Supply and is responsible for how
+        Muhammad Hassaan Khan operates Hassaan Editions and is responsible for how
         this store uses your information. You can read our ebook and use the
         free tools without creating an account.
       </p>

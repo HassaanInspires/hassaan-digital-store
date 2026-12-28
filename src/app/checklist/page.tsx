@@ -2,7 +2,7 @@ import { Save } from "@/components/Session";
 import { readFileSync } from "node:fs";
 import Checks from "./checks";
 export const metadata = {
-  title: "Tool Permissions Checklist · Hassaan Supply",
+  title: "Tool Permissions Checklist · Hassaan Editions",
 };
 export default function Guide() {
   const steps = readFileSync("public/tool-permissions.md", "utf8")

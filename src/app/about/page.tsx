@@ -1,11 +1,11 @@
-export const metadata = { title: "About · Hassaan Supply" };
+export const metadata = { title: "About · Hassaan Editions" };
 export default function About() {
   return (
     <main className="paper copy">
-      <small>ABOUT HASSAAN SUPPLY</small>
+      <small>ABOUT HASSAAN EDITIONS</small>
       <h1>Practice before you automate.</h1>
       <p>
-        I’m Muhammad Hassaan Khan, the sole proprietor behind Hassaan Supply in
+        I’m Muhammad Hassaan Khan, the sole proprietor behind Hassaan Editions in
         Pakistan. I publish ebooks, templates and interactive workbooks for
         people building and testing AI assistants.
       </p>
