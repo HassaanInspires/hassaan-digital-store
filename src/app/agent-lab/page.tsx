@@ -1,5 +1,5 @@
 import { Save } from "@/components/Session";
-import { Poster, BagButton } from "@/components/Shop";
+import { Poster } from "@/components/Shop";
 import Link from "next/link";
 
 export const metadata = {
@@ -62,7 +62,9 @@ export default function Lab() {
                 Coming soon · See pricing
               </a>
             ) : (
-              <BagButton />
+              <Link className="hk-dark" href="/checkout/sandbox">
+                Open test checkout
+              </Link>
             )}
           </div>
 
