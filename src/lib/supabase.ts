@@ -1,7 +1,8 @@
-import { createClient } from '@supabase/supabase-js';
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-
-// Create a single supabase client for interacting with your database
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+import { createClient } from "@supabase/supabase-js";
+export const url = "https://fhpxstqodarashqcvlui.supabase.co";
+// Public browser key. Authorization is enforced by the project's row policies.
+export const supabase = createClient(
+  url,
+  "sb_publishable_xZXz9oS-ItWrdxRBSC82QA_vjW49oZT",
+  { auth: { flowType: "pkce" } },
+);

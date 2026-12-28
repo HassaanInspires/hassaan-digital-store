@@ -1,46 +1,91 @@
-import { NextResponse } from "next/server";
-import crypto from "crypto";
+import crypto from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
-
-const LEMONSQUEEZY_WEBHOOK_SECRET = process.env.LEMONSQUEEZY_WEBHOOK_SECRET || "";
-
+import { url } from "@/lib/supabase";
 export async function POST(req: Request) {
+  const secret = process.env.ESTORE_TEST_WEBHOOK_SECRET,
+    key = process.env.ESTORE_SERVICE_ROLE_KEY,
+    store = process.env.ESTORE_TEST_STORE_ID;
+  const end = (status: number) => new Response(null, { status });
+  if (!secret || !store || !key || process.env.VERCEL_ENV === "production")
+    return end(503);
+  const sig = req.headers.get("x-signature") || "";
+  if (!/^[a-f0-9]{64}$/.test(sig)) return end(401);
+  const reader = req.body?.getReader();
+  if (!reader) return end(400);
+  const chunks: Buffer[] = [];
+  let size = 0;
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > 131072) {
+      await reader.cancel();
+      return end(413);
+    }
+    chunks.push(Buffer.from(value));
+  }
+  const raw = Buffer.concat(chunks);
+  if (
+    !crypto.timingSafeEqual(
+      crypto.createHmac("sha256", secret).update(raw).digest(),
+      Buffer.from(sig, "hex"),
+    )
+  )
+    return end(401);
   try {
-    if (!LEMONSQUEEZY_WEBHOOK_SECRET) return new Response(null,{status:503});
-    // 1. Get the raw body for signature verification
-    const rawBody = await req.text();
-    const signature = req.headers.get("x-signature") || "";
-
-    // 2. Verify HMAC SHA-256 signature
-    const hmac = crypto.createHmac("sha256", LEMONSQUEEZY_WEBHOOK_SECRET);
-    const digest = Buffer.from(hmac.update(rawBody).digest("hex"), "utf8");
-    const signatureBuffer = Buffer.from(signature, "utf8");
-
-    if (digest.length !== signatureBuffer.length || !crypto.timingSafeEqual(digest, signatureBuffer)) {
-      return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
+    const { meta, data } = JSON.parse(raw.toString());
+    if (!["order_created", "order_refunded"].includes(meta.event_name))
+      return end(204);
+    const a = data.attributes,
+      item = a.first_order_item;
+    if (
+      data.type !== "orders" ||
+      !/^\d+$/.test(data.id) ||
+      a.test_mode !== true ||
+      String(a.store_id) !== store ||
+      String(item.product_id) !== "1543190"
+    )
+      return end(403);
+    const paid = meta.event_name === "order_created";
+    if (
+      (paid
+        ? a.status !== "paid"
+        : !["refunded", "partial_refund"].includes(a.status)) ||
+      !Number.isSafeInteger(a.total_usd) ||
+      a.total_usd < 0 ||
+      !Number.isSafeInteger(item.variant_id) ||
+      !a.user_email
+    )
+      return end(400);
+    const db = createClient(url, key, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    // Insert first so delayed creation cannot resurrect refunded orders.
+    const { error } = await db
+      .from("orders")
+      .upsert(
+        {
+          lemon_order_id: data.id,
+          customer_email: a.user_email,
+          variant_id: item.variant_id,
+          total_usd: a.total_usd / 100,
+          status: a.status,
+          test_mode: true,
+        },
+        { onConflict: "lemon_order_id", ignoreDuplicates: true },
+      );
+    if (error) return end(503);
+    if (!paid) {
+      const result = await db
+        .from("orders")
+        .update({ status: a.status })
+        .eq("lemon_order_id", data.id)
+        .eq("test_mode", true)
+        .neq("status", "refunded");
+      if (result.error) return end(503);
     }
-
-    // 3. Parse the payload
-    const payload = JSON.parse(rawBody);
-    const eventName = payload.meta.event_name;
-    const orderId = payload.data.id;
-    const attributes = payload.data.attributes;
-
-    if (eventName !== "order_created" || attributes.status !== "paid" || attributes.test_mode !== false)
-      return NextResponse.json({ignored:true});
-    if(process.env.LEMONSQUEEZY_MODE!=="live" || !process.env.LEMONSQUEEZY_STORE_ID ||
-       String(attributes.store_id)!==process.env.LEMONSQUEEZY_STORE_ID) return new Response(null,{status:403});
-    // Lemon Squeezy delivers files. Optional internal reporting is separate.
-    if(process.env.LEMONSQUEEZY_SYNC_ORDERS!=="false"){
-      const db=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
-      const {error}=await db.from("orders").upsert({
-        lemon_order_id:orderId,customer_email:attributes.user_email,customer_name:attributes.user_name,
-        variant_id:attributes.first_order_item.variant_id,total_usd:attributes.total_usd/100,status:"paid"
-      },{onConflict:"lemon_order_id",ignoreDuplicates:true});
-      if(error)return new Response(null,{status:503});
-    }
-    return NextResponse.json({received:true});
+    return end(204);
   } catch {
-    return new Response(null,{status:400});
+    return end(400);
   }
 }

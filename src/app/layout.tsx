@@ -1,3 +1,4 @@
+import { Session } from "@/components/Session";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
@@ -18,7 +19,7 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-export const revalidate=900;
+export const revalidate = 900;
 export const metadata: Metadata = {
   title: "Hassaan Supply · Muhammad Hassaan Khan",
   description:
@@ -41,16 +42,16 @@ export const metadata: Metadata = {
     creator: "@HassaanInspires",
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
   },
 };
 
 import { Header } from "@/components/Shop";
-import { CmdKMenu } from "@/components/ui/CmdKMenu";
+
 import Link from "next/link";
-import Script from "next/script";
-import {getItems} from "@/lib/shop";
+
+import { getItems } from "@/lib/shop";
 
 export default async function RootLayout({
   children,
@@ -59,20 +60,26 @@ export default async function RootLayout({
 }>) {
   const products = await getItems();
   return (
-    <html lang="en" data-palette="emerald" data-font="geist">
+    <html lang="en" data-font="geist">
       <body
+        data-theme="a"
         className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} font-sans antialiased min-h-screen bg-zinc-50 text-zinc-950 selection:bg-zinc-200 selection:text-zinc-900`}
       >
-        <CmdKMenu products={products.map(x=>({...x,id:x.href}))} />
-        <Header items={products}/>
-        {children}
+        <Session>
+          <Header items={products} />
+          {children}
+        </Session>
         <footer className="hk-wrap hk-foot">
           <strong>© {new Date().getFullYear()} Muhammad Hassaan Khan</strong>
-          <Link href="/catalog">Shop</Link><Link href="/partners">Partners</Link>
-          <Link href="/contact">Contact</Link><Link href="/refunds">Refunds</Link>
-          <Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>
+          <Link href="/catalog">Shop</Link>
+          <Link href="/about">About</Link>
+          <Link href="/help">Download help</Link>
+          <Link href="/license">License</Link>
+          <Link href="/contact">Contact</Link>
+          <Link href="/refunds">Refunds</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
         </footer>
-        <Script src="https://app.lemonsqueezy.com/js/lemon.js" strategy="afterInteractive" />
       </body>
     </html>
   );

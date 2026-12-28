@@ -1,39 +1,124 @@
 "use client";
-import {useState} from "react";
-
+import { useState, useEffect } from "react";
+import Script from "next/script";
 type Checkout = { url: string; test: boolean };
-type LemonWindow = Window & { LemonSqueezy?: { Url: { Open: (url:string)=>void } } };
-export function LemonBuyButton({slug}:{slug:string}) {
-  const [busy,setBusy]=useState(false);
-  const [message,setMessage]=useState("");
-  const [checkout,setCheckout]=useState<Checkout|null>(null);
-  async function check() {
-    setBusy(true);
-    setMessage("");
-    try {
-      const response=await fetch("/api/checkout?slug="+encodeURIComponent(slug),{cache:"no-store"});
-      if(response.status===404) {
-        setMessage("Prelaunch · Card payments are not open yet. No order was placed.");
-        return;
+type LemonWindow = Window & {
+  LemonSqueezy?: { Url: { Open: (url: string) => void } };
+};
+export function LemonBuyButton({ slug }: { slug: string }) {
+  const [checkout, setCheckout] = useState<Checkout | null>(null);
+  const [status, setStatus] = useState("loading");
+  const [loaded, setLoaded] = useState(false);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    const c = new AbortController();
+    async function check() {
+      try {
+        const r = await fetch(
+          "/api/checkout?slug=" + encodeURIComponent(slug),
+          { cache: "no-store", signal: c.signal },
+        );
+        if (r.status === 404) {
+          setStatus("unavailable");
+          return;
+        }
+        if (!r.ok) throw Error();
+        const payload = await r.json();
+        if (!payload.url || payload.test !== true) throw Error();
+        setCheckout(payload);
+        setStatus("ready");
+      } catch {
+        if (!c.signal.aborted) setStatus("error");
       }
-      if(!response.ok) throw Error();
-      setCheckout(await response.json());
-    } catch {setMessage("Checkout is unavailable. Please try again later.");}
-    finally {setBusy(false);}
+    }
+    check();
+    return () => c.abort();
+  }, [slug, retry]);
+  function open() {
+    if (!checkout) return;
+    try {
+      const api = (window as LemonWindow).LemonSqueezy;
+      if (!api) throw Error();
+      api.Url.Open(checkout.url);
+      setStatus("opened");
+    } catch {
+      setStatus("failed");
+    }
   }
-  function pay(){
-    if(!checkout)return;
-    const api=(window as LemonWindow).LemonSqueezy;
-    if(!api){setMessage("The checkout window could not load. Please refresh or try another browser.");return;}
-    try {api.Url.Open(checkout.url);}
-    catch {setMessage("Could not open checkout. Please refresh and try again.");}
-  }
-  return <div className="space-y-3">
-    {checkout?.test && <p className="text-amber-900 font-semibold">Test mode only · No real charges. Use test cards only.</p>}
-    <button type="button" disabled={busy} onClick={checkout?pay:check}
-      className="w-full rounded-full bg-zinc-950 px-6 py-4 text-white font-semibold hover:bg-emerald-900 cursor-pointer disabled:opacity-60">
-      {busy?"Checking…":checkout?(checkout.test?"Open test checkout":"Pay by card"):"Check availability"}
-    </button>
-    <p role="status" className="text-sm leading-relaxed text-zinc-600">{message}</p>
-  </div>;
+  return (
+    <section className="orderState" aria-live="polite">
+      {status === "loading" && <p>Checking availability…</p>}
+      {status === "unavailable" && (
+        <>
+          <strong>Coming soon · Payments are closed</strong>
+          <p>No order was placed. You can try the two free cases now.</p>
+          <a href="/agent-lab-sample.html">Open free sample</a>
+        </>
+      )}
+      {status === "error" && (
+        <>
+          <p>We couldn’t check availability. No order was placed.</p>
+          <button
+            className="hk-pill"
+            onClick={() => {
+              setStatus("loading");
+              setRetry(retry + 1);
+            }}
+          >
+            Retry availability check
+          </button>
+        </>
+      )}
+      {checkout && (
+        <>
+          <Script
+            src="https://app.lemonsqueezy.com/js/lemon.js"
+            onReady={() => setLoaded(true)}
+            onError={() => setStatus("failed")}
+          />
+          {checkout.test && (
+            <p>
+              <b>Test mode only.</b> Use test cards only. No charge or download.
+            </p>
+          )}
+          {status === "opened" ? (
+            <p>
+              Check your receipt or <a href="/help">order history</a> before
+              retrying. Closing checkout does not confirm payment.
+            </p>
+          ) : null}
+          {status === "failed" && (
+            <p>
+              The payment window did not open. Refresh the page and check your
+              connection.
+            </p>
+          )}
+          <button
+            disabled={!loaded}
+            className="hk-dark disabled:opacity-50"
+            onClick={open}
+          >
+            {!loaded
+              ? status === "failed"
+                ? "Checkout unavailable"
+                : "Loading checkout…"
+              : checkout.test
+                ? "Open test checkout"
+                : status === "opened"
+                  ? "Reopen checkout"
+                  : "Pay by card"}
+          </button>
+          <p>
+            <a
+              href={checkout.url.split("?")[0]}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open test checkout in a new tab ↗
+            </a>
+          </p>
+        </>
+      )}
+    </section>
+  );
 }

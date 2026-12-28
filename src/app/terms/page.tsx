@@ -1,22 +1,34 @@
-import Link from "next/link";
-
-export const metadata = { title: "Terms of Service | M. Hassaan Khan" };
-
-export default function TermsPage() {
+export const metadata = { title: "Store terms · Hassaan Supply" };
+export default function Terms() {
   return (
-    <main className="min-h-screen bg-white pt-32 pb-24 px-4 sm:px-6">
-      <div className="max-w-3xl mx-auto prose prose-zinc lg:prose-lg">
-        <Link className="text-sm font-mono text-zinc-400 hover:text-zinc-900 no-underline mb-8 inline-block" href="/">← Back to Store</Link>
-        <h1 className="text-4xl font-black tracking-tight text-zinc-950 mb-8">Terms of Service</h1>
-        <p className="text-zinc-600">Last updated: October 2026</p>
-        <hr className="my-8 border-zinc-100" />
-        <h2 className="text-2xl font-bold text-zinc-900 mt-10 mb-4">1. Digital Products & Delivery</h2>
-        <p className="text-zinc-600">All products are digital and delivered immediately via email upon successful payment. Due to the irrevocable nature of digital goods, refunds are evaluated on a strict case-by-case basis.</p>
-        <h2 className="text-2xl font-bold text-zinc-900 mt-10 mb-4">2. Intellectual Property</h2>
-        <p className="text-zinc-600">All materials, blueprints, and code provided are the intellectual property of Muhammad Hassaan Khan. Purchasing a product grants a single-user license for personal or internal business use. Redistribution is strictly prohibited.</p>
-        <h2 className="text-2xl font-bold text-zinc-900 mt-10 mb-4">3. Merchant of Record</h2>
-        <p className="text-zinc-600">Our order process is conducted by our online reseller Lemon Squeezy. Lemon Squeezy is the Merchant of Record for all our orders. They handle customer service inquiries and returns related to payments.</p>
-      </div>
+    <main className="paper copy">
+      <small>STORE TERMS</small>
+      <h1>Using Hassaan Supply</h1>
+      <p>
+        Muhammad Hassaan Khan publishes the learning materials offered here.
+        Free samples are available without a payment. Products labeled as
+        previews are unavailable for purchase.
+      </p>
+      <h2>What you receive</h2>
+      <p>
+        Each product page lists its format, included files and software
+        requirements. These are learning materials. They do not certify that an
+        AI system is safe or ready for deployment.
+      </p>
+      <h2>Orders and delivery</h2>
+      <p>
+        When enabled, paid downloads use Lemon Squeezy checkout. Confirm the
+        total and currency before paying. After payment, use the download link
+        in your receipt. Saving a product or adding it to the cart creates no
+        order.
+      </p>
+      <h2>License and support</h2>
+      <p>
+        Our <a href="/license">single-user license</a> covers our own materials.
+        External offers follow the provider’s terms. Review our{" "}
+        <a href="/refunds">refund process</a> or{" "}
+        <a href="/contact">ask a question</a>.
+      </p>
     </main>
   );
 }
