@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
+import { checkoutBinding, sandboxPrice, verifySandboxOrder } from "../src/lib/paddle-sandbox.ts";
+
+const nonce = randomBytes(32).toString("base64url");
+const id = "txn_" + "a".repeat(26);
+const transaction = {
+  id,
+  status: "completed",
+  custom_data: { editions_checkout: checkoutBinding(nonce) },
+  items: [{ price: { id: sandboxPrice }, quantity: 1 }],
+  details: { totals: { total: "900" } },
+};
+
+process.env.PADDLE_SANDBOX_VERIFY_KEY = "pdl_live_unused";
+assert.equal(await verifySandboxOrder(id, nonce), "unavailable");
+process.env.PADDLE_SANDBOX_VERIFY_KEY = "pdl_sdbx_test_fixture";
+
+let calls = 0;
+globalThis.fetch = async (request, options) => {
+  assert.equal(request, "https://sandbox-api.paddle.com/transactions/" + id + "?include=adjustments");
+  assert.equal(options.headers.Authorization, "Bearer pdl_sdbx_test_fixture");
+  calls++;
+  return Response.json({ data: transaction });
+};
+
+assert.equal(await verifySandboxOrder("wrong-id", nonce), "denied");
+assert.equal(await verifySandboxOrder(id, "wrong-cookie"), "denied");
+assert.equal(calls, 0);
+assert.equal(await verifySandboxOrder(id, nonce), "confirmed");
+assert.equal(await verifySandboxOrder(id, randomBytes(32).toString("base64url")), "denied");
+transaction.status = "paid";
+assert.equal(await verifySandboxOrder(id, nonce), "pending");
+transaction.status = "completed";
+transaction.items[0].price.id = "pri_wrong";
+assert.equal(await verifySandboxOrder(id, nonce), "denied");
+transaction.items[0].price.id = sandboxPrice;
+transaction.adjustments = [{ action: "refund", status: "approved" }];
+assert.equal(await verifySandboxOrder(id, nonce), "denied");
+delete transaction.adjustments;
+transaction.details.totals.total = "0";
+assert.equal(await verifySandboxOrder(id, nonce), "denied");
+console.log("Sandbox download authorization checks passed.");

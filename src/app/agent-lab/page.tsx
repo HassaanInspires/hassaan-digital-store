@@ -1,5 +1,5 @@
 import { Save } from "@/components/Session";
-import { Poster, BagButton } from "@/components/Shop";
+import { Poster } from "@/components/Shop";
 import Link from "next/link";
 
 export const metadata = {
@@ -57,18 +57,13 @@ export default function Lab() {
             <strong id="purchase" className="text-xl">
               $9 USD
             </strong>
-            {process.env.VERCEL_ENV === "production" ? (
-              <a className="hk-pill" href="/pricing">
-                Coming soon · See pricing
-              </a>
-            ) : (
-              <BagButton />
-            )}
+            <Link className="hk-dark" href="/checkout/sandbox">
+              Try test checkout
+            </Link>
           </div>
 
           <p className="text-sm text-zinc-600">
-            One-time personal license. Paid sales have not opened. You can try
-            the sample without entering card details.{" "}
+            One-time personal license. Paid sales have not opened. Use only test cards in the sandbox.{" "}
             <Link className="underline" href="/refunds">
               Refunds and support
             </Link>
