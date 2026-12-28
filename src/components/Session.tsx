@@ -47,6 +47,9 @@ export function Session({ children }: { children: React.ReactNode }) {
   const version = useRef(0),
     queue = useRef(Promise.resolve());
   useEffect(() => {
+    const invalidate = () => {
+      version.current++;
+    };
     function cart() {
       setBag(read("hkCart"));
     }
@@ -93,7 +96,7 @@ export function Session({ children }: { children: React.ReactNode }) {
       }, 0);
     });
     return () => {
-      version.current++;
+      invalidate();
       data.subscription.unsubscribe();
       window.removeEventListener("storage", cart);
     };

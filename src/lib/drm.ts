@@ -37,7 +37,6 @@ export async function generateStampedPDFUrl(
   const watermarkText = `Licensed to ${buyerEmail} - M. Hassaan Khan`;
 
   for (const page of pages) {
-    const { width, height } = page.getSize();
     page.drawText(watermarkText, {
       x: 20,
       y: 20,

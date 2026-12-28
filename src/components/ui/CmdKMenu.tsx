@@ -6,7 +6,7 @@ import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 // Minimal global search palette using cmdk
-export function CmdKMenu({ products }: { products: any[] }) {
+export function CmdKMenu({ products }: { products:{id:string,href:string,title:string,subtitle?:string}[] }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
 

@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Calendar,
   Clock,
-  ExternalLink,
   UserCheck,
 } from "lucide-react";
 import { COURSES, BOOKS } from "@/data/partners";

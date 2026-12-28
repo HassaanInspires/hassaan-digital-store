@@ -87,36 +87,31 @@ export function LemonBuyButton({ slug }: { slug: string }) {
               retrying. Closing checkout does not confirm payment.
             </p>
           ) : null}
-          {status === "failed" && (
-            <p>
-              The payment window did not open. Refresh the page and check your
-              connection.
-            </p>
-          )}
-          <button
-            disabled={!loaded}
-            className="hk-dark disabled:opacity-50"
-            onClick={open}
-          >
-            {!loaded
-              ? status === "failed"
-                ? "Checkout unavailable"
-                : "Loading checkout…"
-              : checkout.test
-                ? "Open test checkout"
-                : status === "opened"
-                  ? "Reopen checkout"
-                  : "Pay by card"}
-          </button>
-          <p>
+          {loaded && status !== "failed" ? (
+            <button className="hk-dark" onClick={open}>
+              Open test checkout
+            </button>
+          ) : (
             <a
+              className="hk-dark"
               href={checkout.url.split("?")[0]}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open test checkout in a new tab ↗
+              Open test checkout ↗
             </a>
-          </p>
+          )}
+          {loaded && status !== "failed" && (
+            <p>
+              <a
+                href={checkout.url.split("?")[0]}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in a new tab ↗
+              </a>
+            </p>
+          )}
         </>
       )}
     </section>

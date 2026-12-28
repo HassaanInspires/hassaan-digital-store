@@ -3,7 +3,8 @@ import Link from "next/link";
 import { FlatProductCover } from "./FlatProductCover";
 
 
-export function SwissProductCard({ product }: { product: any }) {
+export type CatalogProduct={title:string,id?:string,slug?:string,price:number,subtitle?:string,description?:string,category?:string,badge?:string,original_price?:number,ui_metadata?:{category?:string,badge?:string,original_price?:number,originalPrice?:number}}
+export function SwissProductCard({ product }: { product: CatalogProduct }) {
   const meta = product.ui_metadata || {};
   
   const rawCat = (meta.category || product.category || "").toLowerCase();

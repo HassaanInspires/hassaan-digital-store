@@ -1,16 +1,16 @@
 "use client";
 import React, { useState, useMemo } from "react";
-import { SwissProductCard } from "../ui/SwissProductCard";
+import { type CatalogProduct, SwissProductCard } from "../ui/SwissProductCard";
 
 interface StorefrontCatalogProps {
-  products: any[];
+  products: CatalogProduct[];
 }
 
 export function StorefrontCatalog({ products }: StorefrontCatalogProps) {
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
   // Helper to extract normalized category for any product
-  const getProductCategory = (p: any): string => {
+  const getProductCategory = (p: CatalogProduct): string => {
     const raw = (p.ui_metadata?.category || p.category || "").toLowerCase();
     if (raw === "uikit" || raw === "ui-kit" || raw === "ui") return "uikit";
     if (raw === "infrastructure" || raw === "infra" || raw === "cloud") return "infrastructure";
