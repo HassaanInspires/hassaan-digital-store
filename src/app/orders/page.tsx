@@ -1,24 +1,21 @@
+export const metadata = { title: "Orders and downloads · Hassaan Supply" };
 export default function Orders() {
   return (
     <main className="paper copy">
-      <small>ORDER HISTORY</small>
-      <h1>Find your downloads.</h1>
+      <small>ORDERS &amp; DOWNLOADS</small>
+      <h1>Find your files</h1>
       <p>
-        Only test checkout is available here. Test orders grant no downloads.
-        Free materials are always available in{" "}
-        <a href="/library">your library</a>.
+        Paid orders are not open yet. Your free ebook, checklist and planner are
+        available without a purchase.
       </p>
-      <h2>Lemon Squeezy receipts</h2>
-      <p>
-        For existing purchases, enter your checkout email on Lemon Squeezy to
-        retrieve your receipts and files.
-      </p>
-      <a href="https://app.lemonsqueezy.com/my-orders" className="hk-dark">
-        Open Lemon Squeezy orders ↗
+      <a className="hk-dark" href="/library">
+        Open my library →
       </a>
+      <h2>Need help?</h2>
       <p>
-        <a href="/help">Download help</a> ·{" "}
-        <a href="/contact">Contact support</a>
+        Read the <a href="/help">download guide</a> or{" "}
+        <a href="/contact">contact support</a> if a file is missing or won’t
+        open.
       </p>
     </main>
   );

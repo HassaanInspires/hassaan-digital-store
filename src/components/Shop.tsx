@@ -168,7 +168,13 @@ export function BagButton() {
     </div>
   );
 }
-export function Header({ items }: { items: Item[] }) {
+export function Header({
+  items,
+  preview,
+}: {
+  items: Item[];
+  preview: boolean;
+}) {
   const fav = useList("hkSaved"),
     bag = useList("hkCart"),
     [mode, setMode] = useState("Saved");
@@ -188,6 +194,12 @@ export function Header({ items }: { items: Item[] }) {
         href="/catalog"
       >
         Shop
+      </a>
+      <a
+        aria-current={path === "/pricing" ? "page" : undefined}
+        href="/pricing"
+      >
+        Pricing
       </a>
       <a aria-current={path === "/read" ? "page" : undefined} href="/read">
         Free ebook
@@ -244,16 +256,18 @@ export function Header({ items }: { items: Item[] }) {
       <a className="person" aria-label="Account" href="/account">
         <UserRound size={21} />
       </a>
-      <a
-        aria-label={"Cart (" + bag.list.length + ")"}
-        className="hk-pill bag"
-        href="/cart"
-      >
-        <ShoppingBag size={17} />
-        <span>Cart</span> ({bag.list.length})
-      </a>
+      {preview && (
+        <a
+          aria-label={"Cart (" + bag.list.length + ")"}
+          className="hk-pill bag"
+          href="/cart"
+        >
+          <ShoppingBag size={17} />
+          <span>Cart</span> ({bag.list.length})
+        </a>
+      )}
       <button
-        className="md:hidden"
+        className="storeMenu"
         aria-label="Menu"
         onClick={() => open("Menu")}
       >
@@ -288,6 +302,7 @@ export function Header({ items }: { items: Item[] }) {
           <div className="grid gap-5 py-6">
             {links}
             <a href="/account">Account</a>
+            <a href="/contact">Contact support</a>
             <a href="/favorites">Favorites</a>
             <button onClick={() => setMode("Search")}>Search products</button>
           </div>

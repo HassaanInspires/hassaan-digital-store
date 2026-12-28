@@ -970,3 +970,259 @@ main h1.text-4xl {
     flex-wrap: wrap;
   }
 }
+.hk-head .storeMenu {
+  display: none;
+}
+.hk-head button:not(.hk-pill),
+.hk-head .heart,
+.hk-head .person {
+  min-width: 42px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.hk-head .heart,
+.hk-head .person {
+  display: flex;
+}
+.hk-save {
+  width: 44px;
+  height: 44px;
+}
+.hk-foot strong {
+  width: 100%;
+  font-weight: 550;
+}
+.hk-foot a {
+  padding: 7px 0;
+}
+.policy,
+.priceSheet {
+  overflow-wrap: anywhere;
+}
+.policy .backLink,
+.supportCard a,
+.readerBar > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy.policy nav,
+.priceNote nav {
+  margin: 24px 0 38px;
+  display: flex;
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  border-block: 1px solid #d4cfc2;
+}
+.copy.policy nav a,
+.priceNote a {
+  padding: 12px 0;
+  text-decoration: none;
+}
+.copy.policy nav a[aria-current],
+.copy.policy nav a:hover,
+.priceNote a:hover {
+  color: #a53114;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.copy.policy h1 {
+  margin: 0 0 6px;
+}
+.policy small,
+.priceSheet small {
+  letter-spacing: 0.035em;
+  color: #8f351c;
+}
+.policy small + p {
+  margin: 30px 0;
+  font-size: 1.17rem;
+}
+.supportCard,
+.priceNote {
+  border-radius: 14px;
+  background: #efe9dc;
+  padding: clamp(16px, 3vw, 32px);
+  margin-top: 40px;
+}
+.supportCard a {
+  font-size: 15px;
+  max-width: 100%;
+}
+.supportCard svg,
+.priceSheet svg {
+  flex-shrink: 0;
+}
+.priceSheet {
+  padding-block: 48px 74px;
+  line-height: 1.6;
+}
+.priceSheet h1,
+.priceSheet h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  line-height: 1.12;
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  margin: 12px 0;
+}
+.priceSheet h1 {
+  font-size: clamp(48px, 6vw, 84px);
+}
+.priceSheet h2 {
+  font-size: clamp(29px, 3vw, 45px);
+}
+.priceSheet > p {
+  max-width: 610px;
+  font-size: 18px;
+}
+.priceFeature {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 5%;
+  padding-block: 36px;
+  margin: 32px 0 48px;
+  border-block: 1px solid #ccc6ba;
+}
+.priceFeature b {
+  font-size: 22px;
+}
+.priceFeature li,
+.freePrices strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.priceFeature li svg {
+  color: #aa391e;
+}
+.priceFeature ul {
+  display: grid;
+  gap: 8px;
+  margin-block: 19px;
+}
+.priceFeature p {
+  margin: 14px 0 20px;
+}
+.freePrices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+.freePrices strong {
+  justify-content: space-between;
+  font-size: 18px;
+  margin-top: 12px;
+}
+.freePrices span {
+  color: #635c52;
+  font-size: 14px;
+}
+.priceNote nav {
+  margin-bottom: 0;
+  border-bottom: none;
+}
+.readerBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+.readerBar > * {
+  justify-content: center;
+  background: #fffdf8;
+  border: 1px solid #d6d0c4;
+  border-radius: 24px;
+  min-height: 46px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.readerBar > *:hover {
+  border-color: var(--purple);
+}
+.readerBar [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+@media (max-width: 980px) {
+  .hk-head nav {
+    display: none;
+  }
+  .hk-head .storeMenu {
+    display: grid;
+  }
+  .hk-logo {
+    margin-right: auto;
+  }
+}
+@media (max-width: 767px) {
+  .priceFeature,
+  .freePrices {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .priceSheet {
+    padding-block: 32px;
+  }
+  .priceFeature {
+    padding-block: 24px;
+    margin: 20px 0 32px;
+  }
+  .readerBar,
+  .copy.policy nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .readerBar > * {
+    font-size: 14px;
+    width: 100%;
+    padding: 8px 4px;
+    gap: 5px;
+  }
+  .copy.policy nav {
+    gap: 0 10px;
+  }
+  .hk-foot {
+    gap: 6px 16px;
+  }
+}
+@media (max-width: 600px) {
+  .hk-head .person {
+    display: none;
+  }
+  .hk-head {
+    gap: 4px;
+  }
+}
+@media (max-width: 420px) {
+  .hk-head .heart {
+    display: none;
+  }
+  .readerBar > * {
+    font-size: 13px;
+  }
+  .paper {
+    padding: 0 16px;
+    margin: 26px auto 48px;
+  }
+  .hk-head button:not(.hk-pill) {
+    min-width: 39px;
+  }
+}
+@media (max-width: 355px) {
+  .readerBar {
+    grid-template-columns: 1fr;
+  }
+  .hk-head button:not(.hk-pill) {
+    min-width: 33px;
+  }
+  .hk-logo {
+    font-size: 15px;
+  }
+}

@@ -5,9 +5,9 @@ export default function Contact() {
       <small>CONTACT</small>
       <h1>How can I help?</h1>
       <p>
-        For a missing receipt, start with <a href="/help">download help</a>. For
-        a broken file, send the product name, your device and the step where you
-        got stuck. Include an order reference if you have one.
+        For help opening a file, start with <a href="/help">download help</a>.
+        For a broken file, send the product name, your device and the step where
+        you got stuck. Include an order reference if you have one.
       </p>
       <p>
         For a class or team license, include the number of learners and the

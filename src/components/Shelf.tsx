@@ -25,7 +25,7 @@ export function Shelf({
       {library ? (
         <p>
           Free resources and your reading position.{" "}
-          <a href="/orders">Find paid orders</a>
+          <a href="/orders">Orders and downloads</a>
         </p>
       ) : bag ? (
         <p>Single-user licenses · USD · Test checkout only</p>
@@ -33,7 +33,7 @@ export function Shelf({
         <p>
           {user
             ? "Saved to your account."
-            : "Saved on this device. Sign in for a separate synced collection."}
+            : "Saved in this browser. Clearing site data removes these favorites."}
         </p>
       )}
       {!ready ? (

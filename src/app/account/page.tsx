@@ -30,7 +30,8 @@ export default function Account() {
           <p>
             Sign in or create a free account to sync favorites and ebook
             progress. Your guest saves stay separate on this device. You can
-            browse and try checkout as a guest.
+            browse and download free resources as a guest. Public sign-in is
+            still being set up.
           </p>
           <form
             className="orderState"

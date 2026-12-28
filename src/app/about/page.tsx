@@ -5,8 +5,9 @@ export default function About() {
       <small>ABOUT HASSAAN SUPPLY</small>
       <h1>Practice before you automate.</h1>
       <p>
-        I’m Muhammad Hassaan Khan. I make small learning tools for people
-        building and testing AI assistants.
+        I’m Muhammad Hassaan Khan, the sole proprietor behind Hassaan Supply in
+        Pakistan. I publish ebooks, templates and interactive workbooks for
+        people building and testing AI assistants.
       </p>
       <p>
         Start with a tea stall. A customer asks for seven cups, but there are

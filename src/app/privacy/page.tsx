@@ -1,39 +1,63 @@
-export const metadata = { title: "Privacy · Hassaan Supply" };
+import { Policy } from "@/components/Policy";
+export const metadata = { title: "Privacy Policy · Hassaan Supply" };
 export default function Privacy() {
   return (
-    <main className="paper copy">
-      <small>PRIVACY</small>
-      <h1>What the store remembers</h1>
-      <h2>On your device</h2>
+    <Policy page="privacy">
       <p>
-        Saved products, the cart, checklist progress and your last ebook chapter
-        use browser storage. Clear this site’s data to remove them. Workbook
-        answers stay in the current session unless you save a report to your
-        device.
+        Muhammad Hassaan Khan operates Hassaan Supply and is responsible for how
+        this store uses your information. You can read our ebook and use the
+        free tools without creating an account.
       </p>
-      <h2>Optional accounts</h2>
+      <h2>What stays on your device</h2>
       <p>
-        Supabase stores your email, favorites and reading position when you sign
-        in. Your browser keeps a session until you sign out. Guest favorites and
-        reading progress remain separate on this device.
+        Browser storage remembers guest favorites, cart items, reading
+        preferences, your last lesson and checklist progress. Clear this site’s
+        data in your browser to remove those local records. The offline workbook
+        keeps your answers in memory until you reload or close it. Any report
+        you save is a file on your device.
       </p>
-      <h2>Visiting and paying</h2>
+      <h2>Hosting and accounts</h2>
       <p>
-        The hosted store uses Vercel. When configured, Supabase supplies catalog
-        data and Lemon Squeezy loads at checkout. These services may receive
-        network details such as your IP address when your browser connects.
+        Vercel hosts the store and Supabase provides the catalog, authentication
+        and database. These services receive technical information such as IP
+        addresses, request times and browser details to deliver pages, prevent
+        abuse and diagnose failures.
       </p>
       <p>
-        When checkout is enabled, enter card details only in the payment window.
-        Order processing may use your name, email, product, payment status,
-        order reference and total for delivery and support.
+        When you use an account, Supabase processes your email address and user
+        identifier to authenticate you and stores your account favorites and
+        ebook progress to sync them. The browser stores session information so
+        you can stay signed in. Guest saves remain separate. Signing out does
+        not delete your account.
       </p>
-      <h2>Getting help</h2>
+      <h2>Orders and support</h2>
       <p>
-        If you email support we use your message and contact details to respond.
-        Never include your payment credentials.{" "}
-        <a href="/contact">Contact support</a> with privacy questions.
+        When paid checkout opens, the reseller identified at checkout will
+        process billing details, taxes, fraud checks and payments under its own
+        privacy policy. We do not collect full card numbers or security codes.
+        We may receive the buyer’s name, email, order reference, product, amount
+        and payment or refund status to provide downloads, support and
+        transaction records.
       </p>
-    </main>
+      <p>
+        If you contact us, we use your email address, message and any
+        attachments to answer your request. Please remove unrelated personal
+        information from screenshots. We do not sell personal information.
+      </p>
+      <h2>Retention and your choices</h2>
+      <p>
+        We keep account records while your account is active and support records
+        as needed to resolve requests. Some records may need to be retained for
+        tax, security or dispute obligations. Service providers may process data
+        outside your country.
+      </p>
+      <p>
+        To request access, correction or deletion of your information,{" "}
+        <a href="/contact">contact us</a> from the relevant email address. We
+        may need to verify your identity. Depending on local law, you may also
+        have rights to object, restrict processing, receive a portable copy or
+        complain to a data protection authority.
+      </p>
+    </Policy>
   );
 }

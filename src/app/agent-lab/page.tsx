@@ -57,12 +57,18 @@ export default function Lab() {
             <strong id="purchase" className="text-xl">
               $9 USD
             </strong>
-            <BagButton />
+            {process.env.VERCEL_ENV === "production" ? (
+              <a className="hk-pill" href="/pricing">
+                Coming soon · See pricing
+              </a>
+            ) : (
+              <BagButton />
+            )}
           </div>
 
           <p className="text-sm text-zinc-600">
-            One payment for one person. Test checkout only. Sales are pending
-            activation. You can try the sample without entering card details.{" "}
+            One-time personal license. Paid sales have not opened. You can try
+            the sample without entering card details.{" "}
             <Link className="underline" href="/refunds">
               Refunds and support
             </Link>
@@ -119,8 +125,8 @@ export default function Lab() {
         <details>
           <summary>How will I receive the files?</summary>
           <p>
-            Once sales open, successful orders will receive a Lemon Squeezy
-            receipt with download access.{" "}
+            Once sales open, download instructions will go to your checkout
+            email after payment is confirmed.{" "}
             <Link href="/help">View download help</Link> if a receipt is
             missing.
           </p>

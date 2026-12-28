@@ -66,19 +66,26 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} font-sans antialiased min-h-screen bg-zinc-50 text-zinc-950 selection:bg-zinc-200 selection:text-zinc-900`}
       >
         <Session>
-          <Header items={products} />
+          <Header
+            items={products}
+            preview={process.env.VERCEL_ENV !== "production"}
+          />
           {children}
         </Session>
         <footer className="hk-wrap hk-foot">
-          <strong>© {new Date().getFullYear()} Muhammad Hassaan Khan</strong>
+          <strong>
+            © {new Date().getFullYear()} Hassaan Supply · Operated by Muhammad
+            Hassaan Khan
+          </strong>
+          <Link href="/pricing">Pricing</Link>
           <Link href="/catalog">Shop</Link>
           <Link href="/about">About</Link>
           <Link href="/help">Download help</Link>
           <Link href="/license">License</Link>
           <Link href="/contact">Contact</Link>
-          <Link href="/refunds">Refunds</Link>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
+          <Link href="/refunds">Refund Policy</Link>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms of Service</Link>
         </footer>
       </body>
     </html>

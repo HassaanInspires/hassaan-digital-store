@@ -9,21 +9,20 @@ export default function Help() {
         <a href="/agent-lab-sample.html">sample workbook</a>. Neither requires
         an account.
       </p>
-      <h2>Before paying</h2>
+      <h2>Free downloads</h2>
       <p>
-        If a page says “Coming soon,” only its sample is available. For an
-        available pack, check the file types, license and price. Review the
-        total in the payment window before confirming. A test order never buys a
-        live product.
+        On the <a href="/read">ebook page</a>, select Download PDF. For the{" "}
+        <a href="/planner">planner</a>, open the CSV in a spreadsheet. The{" "}
+        <a href="/checklist">checklist</a> works online or as a Markdown file in
+        a text editor.
       </p>
-      <h2>Already paid?</h2>
+      <h2>Workbook preview</h2>
       <p>
-        For a Lemon Squeezy order, check your receipt or open{" "}
-        <a href="https://app.lemonsqueezy.com/my-orders">My Orders</a> with the
-        email used at checkout. If your bank shows a charge and you have no
-        receipt, check your spam folder and contact us before trying again.
+        Paid checkout is closed. You can complete two sample cases in a browser
+        with JavaScript enabled. If your phone only shows a static preview, open
+        the sample in your browser instead of a file manager.
       </p>
-      <h2>Open the workbook</h2>
+      <h2>How the full workbook works</h2>
       <ol>
         <li>Save the ZIP to your device and extract all files.</li>
         <li>
