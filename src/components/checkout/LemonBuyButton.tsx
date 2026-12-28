@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Script from "next/script";
 type Checkout = { url: string; test: boolean };
 type LemonWindow = Window & {
-  LemonSqueezy?: { Url: { Open: (url: string) => void } };
+  createLemonSqueezy?: () => void;
 };
 export function LemonBuyButton({ slug }: { slug: string }) {
   const [checkout, setCheckout] = useState<Checkout | null>(null);
@@ -34,17 +34,6 @@ export function LemonBuyButton({ slug }: { slug: string }) {
     check();
     return () => c.abort();
   }, [slug, retry]);
-  function open() {
-    if (!checkout) return;
-    try {
-      const api = (window as LemonWindow).LemonSqueezy;
-      if (!api) throw Error();
-      api.Url.Open(checkout.url);
-      setStatus("opened");
-    } catch {
-      setStatus("failed");
-    }
-  }
   return (
     <section className="orderState" aria-live="polite">
       {status === "loading" && <p>Checking availability…</p>}
@@ -73,7 +62,10 @@ export function LemonBuyButton({ slug }: { slug: string }) {
         <>
           <Script
             src="https://app.lemonsqueezy.com/js/lemon.js"
-            onReady={() => setLoaded(true)}
+            onReady={() => {
+              (window as LemonWindow).createLemonSqueezy?.();
+              setLoaded(true);
+            }}
             onError={() => setStatus("failed")}
           />
           {checkout.test && (
@@ -81,26 +73,12 @@ export function LemonBuyButton({ slug }: { slug: string }) {
               <b>Test mode only.</b> Use test cards only. No charge or download.
             </p>
           )}
-          {status === "opened" ? (
-            <p>
-              Check your receipt or <a href="/help">order history</a> before
-              retrying. Closing checkout does not confirm payment.
-            </p>
-          ) : null}
-          {loaded && status !== "failed" ? (
-            <button className="hk-dark" onClick={open}>
-              Open test checkout
-            </button>
-          ) : (
-            <a
-              className="hk-dark"
-              href={checkout.url.split("?")[0]}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open test checkout ↗
-            </a>
-          )}
+          <a
+            className="hk-dark lemonsqueezy-button"
+            href={checkout.url.split("?")[0]}
+          >
+            Open test checkout
+          </a>
           {loaded && status !== "failed" && (
             <p>
               <a
