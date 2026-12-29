@@ -1227,94 +1227,117 @@ main h1.text-4xl {
   }
 }
 
-/* Storefront review */
 .storeLibrary {
   display: none;
 }
-.storeActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-}
-.storeActions > :is(a, button), .storeLink {
+.quickBuyTrigger {
+  margin: 8px 0 0;
   min-height: 44px;
 }
-.storeLink {
-  display: inline-flex;
-  width: fit-content;
-  gap: 6px;
+.quickBuySheet {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 14px 24px 24px;
+  border: 0;
+  border-radius: 16px;
+  background: #faf7ee;
+  color: #211d17;
+  box-shadow: 0 24px 70px #1c150e42;
+}
+.quickBuySheet::backdrop {
+  background: #29221985;
+}
+.quickBuyHead, .quickBuySummary {
+  display: flex;
+  gap: 12px;
   align-items: center;
-  color: #332a21;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  justify-content: space-between;
 }
-.featuredShelf {
-  padding: 32px 0 48px;
+.quickBuyHead {
+  border-bottom: 1px solid #ded4c4;
+  margin-bottom: 16px;
 }
-.featuredGrid, .labMasthead {
+.quickBuyHead h2 {
+  font-size: 21px;
+  font-weight: 700;
+}
+.quickBuyHead button {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
 }
-.featuredProduct {
-  display: grid;
-  grid-template-columns: minmax(90px, 34%) 1fr;
-  gap: 16px;
-  padding: 14px;
-  align-items: center;
-  background: #f8f5ef;
-  border: 1px solid #ded7ca;
-  border-radius: 10px;
+.quickBuySummary {
+  align-items: baseline;
 }
-.featuredProduct h3 {
-  margin: 4px 0 6px;
-  font: 600 clamp(19px, 2.2vw, 28px)/1.13 var(--font-serif), Georgia, serif;
-  letter-spacing: -0.035em;
+.quickBuySummary h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
 }
-.featuredProduct p:not(.storeMeta), .labSampleNote {
-  color: #5e5548;
+.quickBuySummary strong {
+  white-space: nowrap;
+}
+.quickBuySheet p {
+  margin-top: 8px;
+  color: #5c5043;
+}
+.quickBuySheet .quickBuyNote {
+  margin: 16px 0 12px;
   font-size: 14px;
 }
-.storeMeta {
-  color: #725647;
-  font-size: 13px;
-  font-weight: 650;
+.hk-grid article .quickBuyContinue {
+  display: inline-flex;
+  min-height: 44px;
 }
 .labPage {
   padding-block: 14px 52px;
 }
 .labMasthead {
+  display: grid;
   grid-template-columns: 1fr minmax(0, .85fr);
-  gap: clamp(22px, 6vw, 80px);
+  gap: clamp(20px, 6vw, 80px);
   align-items: center;
-  padding: 10px 0 28px;
+  padding: 10px 0 24px;
 }
 .labIntro h1 {
-  margin: 8px 0 16px;
+  margin: 8px 0 12px;
   font: 550 clamp(38px, 6vw, 76px)/1.04 var(--font-serif), Georgia, serif;
   letter-spacing: -.058em;
 }
 .labLead {
   max-width: 37ch;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   font-size: clamp(17px, 2vw, 20px);
   color: #5e5548;
 }
-.labSampleNote {
-  margin-top: 10px;
+.labPage .storeLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.labFacts, .checkoutProduct {
-  display: grid;
-  gap: 18px;
-  padding: clamp(16px, 3vw, 28px);
-  background: #f4eee3;
-  border: 1px solid #e3d7c3;
-  border-radius: 10px;
+.labPage .storeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.labSampleNote, .labPage .storeMeta {
+  margin-top: 8px;
+  color: #5e5548;
+  font-size: 14px;
 }
 .labFacts {
+  display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-block: 1px solid #d9ccbb;
 }
 .labFacts strong, .labFacts span {
   display: block;
@@ -1326,21 +1349,19 @@ main h1.text-4xl {
 .labPage .labContent {
   padding-inline: 0;
 }
-.checkoutProduct {
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  margin-block: 14px;
-}
-.copy .checkoutProduct h2, .copy .checkoutProduct p {
-  margin: 0;
+.labPage .labContent details {
+  border: 0;
+  border-bottom: 1px solid #ded4c4;
+  border-radius: 0;
+  background: transparent;
+  padding-inline: 0;
 }
 @media (max-width: 980px) {
   .hk-head .storeLibrary {
     display: grid;
     place-items: center;
-    width: 44px;
-    min-height: 44px;
     flex: 0 0 44px;
+    min-height: 44px;
   }
   .hk-head button:not(.hk-pill) {
     min-width: 44px;
@@ -1348,7 +1369,7 @@ main h1.text-4xl {
   }
 }
 @media (max-width: 700px) {
-  .featuredGrid, .labMasthead, .labFacts {
+  .labMasthead, .labFacts {
     grid-template-columns: 1fr;
   }
   .labMasthead .poster {
@@ -1357,13 +1378,12 @@ main h1.text-4xl {
   .labMasthead .book {
     width: min(38%, 165px);
   }
-}
-@media (max-width: 395px) {
-  .featuredShelf .hk-row {
-    flex-wrap: wrap;
-  }
-  .featuredProduct {
-    grid-template-columns: minmax(85px, 31%) 1fr;
-    gap: 11px;
+  .quickBuySheet {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
   }
 }
