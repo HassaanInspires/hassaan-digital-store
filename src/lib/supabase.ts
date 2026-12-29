@@ -4,5 +4,6 @@ export const url = "https://fhpxstqodarashqcvlui.supabase.co";
 export const supabase = createClient(
   url,
   "sb_publishable_xZXz9oS-ItWrdxRBSC82QA_vjW49oZT",
-  { auth: { flowType: "pkce" } },
+  // The account page handles the email callback and reports any errors.
+  { auth: { flowType: "pkce", detectSessionInUrl: false } },
 );
