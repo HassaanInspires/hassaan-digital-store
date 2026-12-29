@@ -1,6 +1,8 @@
 "use client";
 
 import Script from "next/script";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase";
 import { useRef, useState } from "react";
 
 interface PaddleCheckout {
@@ -67,8 +69,14 @@ export function SandboxCheckout({
     setDownloading(true);
     setDownloadMessage("");
     try {
+      const { data } = await supabase.auth.getSession();
       const response = await fetch(
         "/api/sandbox/download?transaction=" + encodeURIComponent(transactionId),
+        {
+          headers: data.session
+            ? { Authorization: "Bearer " + data.session.access_token }
+            : undefined,
+        },
       );
       if (!response.ok) {
         setDownloadMessage(response.status === 409
@@ -133,7 +141,13 @@ export function SandboxCheckout({
       }
       let customData: { editions_checkout: string } | undefined;
       if (deliveryReady) {
-        const session = await fetch("/api/sandbox/session", { method: "POST" });
+        const { data } = await supabase.auth.getSession();
+        const session = await fetch("/api/sandbox/session", {
+          method: "POST",
+          headers: data.session
+            ? { Authorization: "Bearer " + data.session.access_token }
+            : undefined,
+        });
         if (!session.ok) throw new Error("Cannot start sandbox session");
         const { checkout } = await session.json();
         if (typeof checkout !== "string") throw new Error("Missing checkout session");
@@ -195,6 +209,7 @@ export function SandboxCheckout({
             ) : (
               <p>Download delivery is being set up. Check the Paddle dashboard for the test transaction.</p>
             )}
+            <p><Link href="/library">Open My Library →</Link></p>
             <button className="hk-pill" type="button" onClick={() => {
               try { sessionStorage.removeItem("editions-test-order"); } catch {}
               window.location.reload();

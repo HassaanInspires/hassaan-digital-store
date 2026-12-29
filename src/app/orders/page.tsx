@@ -1,3 +1,4 @@
+import { SandboxOrders } from "@/components/SandboxOrders";
 export const metadata = { title: "Orders and downloads · Hassaan Editions" };
 export default function Orders() {
   return (
@@ -11,6 +12,8 @@ export default function Orders() {
       <a className="hk-dark" href="/library">
         Open my library →
       </a>
+      <h2>My sandbox orders</h2>
+      <SandboxOrders />
       <h2>Need help?</h2>
       <p>
         Read the <a href="/help">download guide</a> or{" "}

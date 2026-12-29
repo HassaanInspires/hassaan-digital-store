@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   outputFileTracingIncludes: {
-    "/api/sandbox/download": ["./src/assets/workbook-sandbox.zip"],
+    "/api/sandbox/download": ["./src/assets/workbook-sandbox.zip", "./public/agent-lab-sample.html"],
   },
   async headers() {
     return [

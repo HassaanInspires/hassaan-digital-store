@@ -9,8 +9,10 @@ export function verificationKey() {
   return key?.includes("_sdbx") ? key : undefined;
 }
 
-export function checkoutBinding(nonce: string) {
-  return createHash("sha256").update(nonce).digest("base64url");
+export function checkoutBinding(nonce: string, accountId?: string) {
+  const binding = createHash("sha256").update(nonce);
+  if (accountId) binding.update("\u0000").update(accountId);
+  return binding.digest("base64url");
 }
 
 type Transaction = {
@@ -26,11 +28,13 @@ export type Result = "confirmed" | "pending" | "denied" | "unavailable";
 
 export async function verifySandboxOrder(
   transactionId: string,
-  nonce: string,
+  nonce: string | null,
+  accountId?: string,
+  allowGuest = false,
 ): Promise<Result> {
   const key = verificationKey();
   if (!key) return "unavailable";
-  if (!/^txn_[a-z0-9]{26}$/.test(transactionId) || !/^[a-zA-Z0-9_-]{43}$/.test(nonce)) {
+  if (!/^txn_[a-z0-9]{26}$/.test(transactionId) || (nonce !== null && !/^[a-zA-Z0-9_-]{43}$/.test(nonce))) {
     return "denied";
   }
 
@@ -48,10 +52,15 @@ export async function verifySandboxOrder(
     if (!response.ok) return "unavailable";
     const { data } = (await response.json()) as { data?: Transaction };
 
+    const binding = data?.custom_data?.editions_checkout;
+    const matchesCheckout = nonce === null ||
+      binding === checkoutBinding(nonce, accountId) ||
+      (allowGuest && binding === checkoutBinding(nonce));
+
     if (
       !data ||
       data.id !== transactionId ||
-      data.custom_data?.editions_checkout !== checkoutBinding(nonce) ||
+      !matchesCheckout ||
       data.items?.length !== 1 ||
       data.items[0].price?.id !== sandboxPrice ||
       data.items[0].quantity !== 1

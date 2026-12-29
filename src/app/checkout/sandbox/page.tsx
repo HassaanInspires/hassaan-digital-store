@@ -16,6 +16,7 @@ export default function SandboxCheckoutPage() {
         <p>The checkout shows the final amount, including any test tax.</p>
       </div>
       <p><Link href="/refunds">Refund Policy</Link></p>
+      <p>To save the test order to your library, <Link href="/account"><b>sign in first</b></Link> and reopen checkout.</p>
       <SandboxCheckout
         token={checkoutToken}
         priceId={sandboxPrice}

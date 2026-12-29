@@ -1,11 +1,16 @@
 import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
+import { sameOrigin, verifiedCustomer } from "@/lib/editions-orders";
 import { checkoutBinding, checkoutCookie } from "@/lib/paddle-sandbox";
 
 export async function POST(request: Request) {
   const headers = { "Cache-Control": "no-store" };
-  if (request.headers.get("origin") !== new URL(request.url).origin) {
+  if (!sameOrigin(request)) {
     return Response.json({}, { status: 403, headers });
+  }
+  const customer = await verifiedCustomer(request);
+  if (request.headers.has("authorization") && !customer) {
+    return Response.json({}, { status: 401, headers });
   }
   const jar = await cookies();
   let nonce = jar.get(checkoutCookie)?.value;
@@ -19,5 +24,5 @@ export async function POST(request: Request) {
       path: "/",
     });
   }
-  return Response.json({ checkout: checkoutBinding(nonce) }, { headers });
+  return Response.json({ checkout: checkoutBinding(nonce, customer?.id) }, { headers });
 }
