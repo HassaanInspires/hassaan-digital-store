@@ -38,9 +38,9 @@ export function Policy({
           Contact Muhammad Hassaan Khan, the sole proprietor of Hassaan Editions,
           in Pakistan.
         </p>
-        <a href="mailto:info@muhammadhassaankhan.com">
+        <a href="mailto:store@muhammadhassaankhan.com">
           <Mail size={17} aria-hidden />
-          info@muhammadhassaankhan.com
+          store@muhammadhassaankhan.com
         </a>
       </aside>
     </main>

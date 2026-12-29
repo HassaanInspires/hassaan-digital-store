@@ -15,9 +15,9 @@ export default function Contact() {
       </p>
       <a
         className="hk-dark break-all"
-        href="mailto:info@muhammadhassaankhan.com"
+        href="mailto:store@muhammadhassaankhan.com"
       >
-        info@muhammadhassaankhan.com
+        store@muhammadhassaankhan.com
       </a>
       <p>Never send card details, passwords or login codes.</p>
     </main>
