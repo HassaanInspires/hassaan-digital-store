@@ -63,6 +63,25 @@ export function SandboxCheckout({
   const [transactionId, setTransactionId] = useState<string>();
   const [downloadMessage, setDownloadMessage] = useState("");
   const [downloading, setDownloading] = useState(false);
+  const [savedToLibrary, setSavedToLibrary] = useState(false);
+
+  async function saveOrder(transaction: string) {
+    try {
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) return;
+      const response = await fetch("/api/sandbox/account", {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + data.session.access_token,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ transaction }),
+      });
+      if (response.ok) setSavedToLibrary(true);
+    } catch {
+      // The verified buyer can reopen the order through the library.
+    }
+  }
 
   async function download() {
     if (!transactionId || downloading) return;
@@ -121,6 +140,7 @@ export function SandboxCheckout({
       if (name === "checkout.completed") {
         if (data?.transaction_id?.match(/^txn_[a-z0-9]{26}$/)) {
           setTransactionId(data.transaction_id);
+          if (deliveryReady) void saveOrder(data.transaction_id);
           try { sessionStorage.setItem("editions-test-order", data.transaction_id); } catch {}
         }
         setState("completed");
@@ -212,9 +232,14 @@ export function SandboxCheckout({
               <p>Download delivery is unavailable in this environment. The workbook page still has a free sample.</p>
             )}
             <h3>Find your receipt and order</h3>
-            <p>Paddle emails the billing receipt. If you signed in before checkout, open My Library to save your test order.</p>
+            <p>Paddle emails the billing receipt. {savedToLibrary
+              ? "Your test order was saved to My Library."
+              : "Keep your transaction reference to find this test order later with the same checkout email."}</p>
+            {transactionId && <p>Transaction reference <code className="break-all">{transactionId}</code></p>}
             <nav aria-label="After test checkout" className="storeActions mt-4">
-              <Link className="hk-pill" href="/library#test-purchases">Open My Library</Link>
+              <Link className="hk-pill" href={transactionId && !savedToLibrary ? "/orders?order=" + transactionId : "/library#test-purchases"}>
+                {savedToLibrary ? "Open My Library" : "Find my order"}
+              </Link>
               <Link href="/help#receipt-and-download">Receipt and download help</Link>
             </nav>
             <button className="hk-pill" type="button" onClick={() => {

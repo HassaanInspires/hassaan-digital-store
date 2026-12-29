@@ -33,8 +33,9 @@ export async function POST(request: Request) {
   if (!db) return orderJson({ error: "Test order storage is unavailable." }, 503);
 
   let transaction: unknown;
+  let recovery: unknown;
   try {
-    ({ transaction } = await request.json());
+    ({ transaction, recovery } = await request.json());
   } catch {
     return orderJson({}, 400);
   }
@@ -43,10 +44,16 @@ export async function POST(request: Request) {
   }
 
   const nonce = (await cookies()).get(checkoutCookie)?.value ?? "";
-  const result = await verifySandboxOrder(transaction, nonce, customer.id);
+  const result = recovery === true
+    ? await verifySandboxOrder(transaction, null, undefined, false, customer.email)
+    : await verifySandboxOrder(transaction, nonce, customer.id);
   if (result === "pending") return orderJson({ error: "Paddle is still confirming the payment. Try again in a moment." }, 409);
   if (result === "unavailable") return orderJson({ error: "Payment verification is temporarily unavailable." }, 503);
-  if (result !== "confirmed") return orderJson({ error: "Start the test checkout while signed in with this account and save the order from the same browser." }, 403);
+  if (result !== "confirmed") {
+    return orderJson({ error: recovery === true
+      ? "We could not recover this order. Check the reference and sign in with the email used at checkout."
+      : "We could not match this browser to the order. Try Find a test order with the checkout email." }, 403);
+  }
 
   const { error } = await db.from("editions_sandbox_orders").upsert(
     { transaction_id: transaction, user_id: customer.id },

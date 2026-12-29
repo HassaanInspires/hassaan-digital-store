@@ -10,6 +10,7 @@ const transaction = {
   custom_data: { editions_checkout: checkoutBinding(nonce) },
   items: [{ price: { id: sandboxPrice }, quantity: 1 }],
   details: { totals: { total: "900" } },
+  customer: { email: " Buyer@Example.com " },
 };
 
 process.env.PADDLE_SANDBOX_VERIFY_KEY = "pdl_live_unused";
@@ -18,7 +19,7 @@ process.env.PADDLE_SANDBOX_VERIFY_KEY = "pdl_sdbx_test_fixture";
 
 let calls = 0;
 globalThis.fetch = async (request, options) => {
-  assert.equal(request, "https://sandbox-api.paddle.com/transactions/" + id + "?include=adjustments");
+  assert.ok([ "", ",customer" ].some((include) => request === "https://sandbox-api.paddle.com/transactions/" + id + "?include=adjustments" + include));
   assert.equal(options.headers.Authorization, "Bearer pdl_sdbx_test_fixture");
   calls++;
   return Response.json({ data: transaction });
@@ -38,6 +39,12 @@ assert.equal(await verifySandboxOrder(id, nonce, other, true), "denied");
 assert.equal(await verifySandboxOrder(id, nonce), "denied");
 transaction.custom_data.editions_checkout = checkoutBinding(nonce);
 assert.equal(await verifySandboxOrder(id, null), "confirmed");
+assert.equal(await verifySandboxOrder(id, null, undefined, false, "buyer@example.com"), "confirmed");
+assert.equal(await verifySandboxOrder(id, null, undefined, false, "other@example.com"), "denied");
+const binding = transaction.custom_data.editions_checkout;
+delete transaction.custom_data.editions_checkout;
+assert.equal(await verifySandboxOrder(id, null, undefined, false, "buyer@example.com"), "denied");
+transaction.custom_data.editions_checkout = binding;
 assert.equal(await verifySandboxOrder(id, randomBytes(32).toString("base64url")), "denied");
 transaction.status = "paid";
 assert.equal(await verifySandboxOrder(id, nonce), "pending");
@@ -47,6 +54,7 @@ assert.equal(await verifySandboxOrder(id, nonce), "denied");
 transaction.items[0].price.id = sandboxPrice;
 transaction.adjustments = [{ action: "refund", status: "approved" }];
 assert.equal(await verifySandboxOrder(id, nonce), "denied");
+assert.equal(await verifySandboxOrder(id, null, undefined, false, "buyer@example.com"), "denied");
 delete transaction.adjustments;
 transaction.details.totals.total = "0";
 assert.equal(await verifySandboxOrder(id, nonce), "denied");

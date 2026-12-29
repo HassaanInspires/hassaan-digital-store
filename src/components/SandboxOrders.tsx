@@ -28,6 +28,7 @@ export function SandboxOrders({ owner = false }: { owner?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [reader, setReader] = useState<{ url: string; identity: string }>();
   const [claim, setClaim] = useState("");
+  const [recovery, setRecovery] = useState("");
   const identity = user?.id;
 
   const load = useCallback(async () => {
@@ -47,6 +48,8 @@ export function SandboxOrders({ owner = false }: { owner?: boolean }) {
       void load();
       if (!owner) {
         try { setClaim(sessionStorage.getItem("editions-test-order") ?? ""); } catch {}
+        const reference = new URLSearchParams(window.location.search).get("order");
+        if (reference && /^txn_[a-z0-9]{26}$/.test(reference)) setRecovery(reference);
       }
     }
     start();
@@ -56,18 +59,22 @@ export function SandboxOrders({ owner = false }: { owner?: boolean }) {
     if (reader) URL.revokeObjectURL(reader.url);
   }, [reader]);
 
-  async function update(transaction: string, action: "claim" | "revoke") {
+  async function update(transaction: string, action: "claim" | "recover" | "revoke" | "restore") {
     setBusy(true);
     setFeedback("");
     try {
-      const response = await accountRequest("/api/sandbox/" + (action === "claim" ? "account" : "owner"), { transaction });
+      const response = await accountRequest(
+        owner ? "/api/sandbox/owner" : "/api/sandbox/account",
+        owner ? { transaction, action } : { transaction, recovery: action === "recover" },
+      );
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Could not update this order.");
-      if (action === "claim") {
+      if (action === "claim" || action === "recover") {
         setClaim("");
+        setRecovery("");
         setFeedback("Agent Reliability Lab was added to your test library.");
       } else {
-        setFeedback("Test order access was revoked.");
+        setFeedback(action === "restore" ? "Test order access restored." : "Test order access paused.");
       }
       await load();
     } catch (err) {
@@ -109,7 +116,7 @@ export function SandboxOrders({ owner = false }: { owner?: boolean }) {
   }
 
   if (!ready) return <p>Checking your session…</p>;
-  if (!identity) return <p><Link href="/account">Sign in</Link> to {owner ? "manage the store" : "see saved test purchases"}.</p>;
+  if (!identity) return <p><Link href={owner ? "/account?next=admin" : "/account?next=orders" + (/^txn_[a-z0-9]{26}$/.test(recovery) ? "&order=" + recovery : "")}>Sign in</Link> to {owner ? "manage the store" : "see saved test purchases"}.</p>;
 
   const orders = result?.identity === identity ? result.orders : undefined;
 
@@ -122,28 +129,47 @@ export function SandboxOrders({ owner = false }: { owner?: boolean }) {
           <button className="hk-dark" type="button" onClick={() => update(claim, "claim")} disabled={busy}>Save to my library</button>
         </div>
       )}
+      {orders === undefined && !feedback && <p role="status">Loading test orders…</p>}
       {orders?.length === 0 && <p>No test orders yet.</p>}
       {orders?.map((order) => (
         <article key={order.transaction_id} className="orderBox">
           <h2>Agent Reliability Lab</h2>
-          <p>Sandbox · {new Date(order.created_at).toLocaleDateString()} · {order.revoked_at ? "Revoked" : "Access granted"}</p>
+          <p>Sandbox · {new Date(order.created_at).toLocaleDateString()} · {order.revoked_at ? "Access paused" : "Access available"}</p>
           <details><summary>Order reference</summary><code className="break-all">{order.transaction_id}</code></details>
+          {owner && order.revoked_at && (
+            <button className="hk-pill" type="button" disabled={busy} onClick={() => update(order.transaction_id, "restore")}>Restore test access</button>
+          )}
           {!order.revoked_at && (
             owner ? (
               <details className="mt-3">
                 <summary>Revoke access</summary>
                 <p>This removes access to this test download and website reader.</p>
-                <button className="hk-pill" type="button" disabled={busy} onClick={() => update(order.transaction_id, "revoke")}>Revoke test access</button>
+                <button className="hk-pill" type="button" disabled={busy} onClick={() => update(order.transaction_id, "revoke")}>Pause test access</button>
               </details>
             ) : (
               <div className="flex flex-wrap gap-3 mt-3">
                 <button className="hk-dark" type="button" disabled={busy} onClick={() => open(order, true)}>Open website reader</button>
-                <button className="hk-pill" type="button" disabled={busy} onClick={() => open(order, false)}>Download test ZIP</button>
+                <button className="hk-pill" type="button" disabled={busy} onClick={() => open(order, false)}>Download test ZIP again</button>
               </div>
             )
           )}
         </article>
       ))}
+      {!owner && (
+        <details open className="mt-5">
+          <summary>Find a test order</summary>
+          <p>Sign in with the email used at checkout, then enter your Paddle transaction ID. If you can’t find it, <Link href="/contact">ask store support</Link>.</p>
+          <form className="orderState" onSubmit={(event) => {
+            event.preventDefault();
+            void update(recovery.trim(), "recover");
+          }}>
+            <label>Paddle transaction ID
+              <input value={recovery} onChange={(event) => setRecovery(event.target.value)} placeholder="txn_…" required autoComplete="off" />
+            </label>
+            <button className="hk-dark" type="submit" disabled={busy}>Find order</button>
+          </form>
+        </details>
+      )}
       {reader?.identity === identity && (
         <section className="orderBox">
           <h2>Workbook sample reader</h2>

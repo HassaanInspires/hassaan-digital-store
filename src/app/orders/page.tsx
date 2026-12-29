@@ -4,10 +4,9 @@ export default function Orders() {
   return (
     <main className="paper copy">
       <small>ORDERS &amp; DOWNLOADS</small>
-      <h1>Find your files</h1>
+      <h1>Orders and downloads</h1>
       <p>
-        Paid orders are not open yet. Your free ebook, checklist and planner are
-        available without a purchase.
+        Paid sales are closed. Use this page to find or recover a Paddle test order.
       </p>
       <a className="hk-dark" href="/library">
         Open my library →
@@ -20,9 +19,9 @@ export default function Orders() {
       <SandboxOrders />
       <h2>Need help?</h2>
       <p>
-        Read the <a href="/help">download guide</a> or{" "}
-        <a href="/contact">contact support</a> if a file is missing or won’t
-        open.
+        Read the <a href="/help#receipt-and-download">download guide</a> or{" "}
+        <a href="/contact">contact support</a> with your checkout email and order reference.
+        Paddle can help with the billing receipt or refund. Store support can help you open the file.
       </p>
     </main>
   );

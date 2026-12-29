@@ -17,6 +17,7 @@ export function checkoutBinding(nonce: string, accountId?: string) {
 
 type Transaction = {
   id?: string;
+  customer?: { email?: string };
   status?: string;
   custom_data?: { editions_checkout?: string };
   items?: Array<{ price?: { id?: string }; quantity?: number }>;
@@ -31,6 +32,7 @@ export async function verifySandboxOrder(
   nonce: string | null,
   accountId?: string,
   allowGuest = false,
+  recoveryEmail?: string,
 ): Promise<Result> {
   const key = verificationKey();
   if (!key) return "unavailable";
@@ -40,7 +42,7 @@ export async function verifySandboxOrder(
 
   try {
     const response = await fetch(
-      "https://sandbox-api.paddle.com/transactions/" + transactionId + "?include=adjustments",
+      "https://sandbox-api.paddle.com/transactions/" + transactionId + (recoveryEmail ? "?include=adjustments,customer" : "?include=adjustments"),
       {
         headers: { Authorization: "Bearer " + key },
         redirect: "error",
@@ -61,6 +63,7 @@ export async function verifySandboxOrder(
       !data ||
       data.id !== transactionId ||
       !matchesCheckout ||
+      (recoveryEmail && (!binding || data.customer?.email?.trim().toLowerCase() !== recoveryEmail)) ||
       data.items?.length !== 1 ||
       data.items[0].price?.id !== sandboxPrice ||
       data.items[0].quantity !== 1

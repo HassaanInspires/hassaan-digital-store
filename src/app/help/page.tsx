@@ -30,9 +30,10 @@ export default function Help() {
       <p>
         <strong>Workbook ZIP.</strong> In the same checkout tab, select{" "}
         <strong>Download test ZIP</strong> under <strong>Test checkout complete</strong>.
-        If you signed in before checkout, select{" "}
-        <a href="/library#test-purchases">Open My Library</a> and then{" "}
-        <strong>Save to my library</strong> to access the test order later.
+        Sign in with the email used at checkout to access your saved order in{" "}
+        <a href="/library">My Library</a>. If it is missing, open{" "}
+        <a href="/orders">Orders and downloads</a> and choose <strong>Find a test order</strong>.
+        A valid saved order can be downloaded again without contacting support.
       </p>
       <h2>How the full workbook works</h2>
       <ol>

@@ -7,7 +7,7 @@ export default function AdminPage() {
     <main className="paper copy">
       <small>Hassaan Editions</small>
       <h1>Sandbox order administration</h1>
-      <p>Test purchases and their store access.</p>
+      <p>Review saved test orders, pause access, or restore access for a confirmed order. Billing refunds are managed in Paddle.</p>
       <SandboxOrders owner />
     </main>
   );

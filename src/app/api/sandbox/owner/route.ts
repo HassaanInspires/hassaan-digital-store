@@ -1,3 +1,4 @@
+import { verifySandboxOrder } from "@/lib/paddle-sandbox";
 import { orderColumns, orderJson, ownerDatabase, sameOrigin } from "@/lib/editions-orders";
 
 export async function GET(request: Request) {
@@ -19,20 +20,32 @@ export async function POST(request: Request) {
   if (!db) return orderJson({ error: "Sign in with the store owner account." }, 403);
 
   let transaction: unknown;
+  let action: unknown;
   try {
-    ({ transaction } = await request.json());
+    ({ transaction, action } = await request.json());
   } catch {
     return orderJson({}, 400);
   }
   if (typeof transaction !== "string" || !/^txn_[a-z0-9]{26}$/.test(transaction)) {
     return orderJson({}, 400);
   }
-  const { error } = await db
+  if (action !== "revoke" && action !== "restore") {
+    return orderJson({ error: "Choose a valid order action." }, 400);
+  }
+  if (action === "restore") {
+    const payment = await verifySandboxOrder(transaction, null);
+    if (payment !== "confirmed") {
+      return orderJson({ error: "Only confirmed test orders without an approved refund or chargeback can be restored." },
+        payment === "unavailable" ? 503 : 409);
+    }
+  }
+  const { data, error } = await db
     .from("editions_sandbox_orders")
-    .update({ revoked_at: new Date().toISOString() })
+    .update({ revoked_at: action === "revoke" ? new Date().toISOString() : null })
     .eq("transaction_id", transaction)
-    .is("revoked_at", null);
-  return error
-    ? orderJson({ error: "Could not revoke access." }, 503)
-    : orderJson({ revoked: true });
+    .select(orderColumns)
+    .maybeSingle();
+  if (error) return orderJson({ error: "Could not update access." }, 503);
+  if (!data) return orderJson({ error: "Test order not found." }, 404);
+  return orderJson({ order: data });
 }
