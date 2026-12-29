@@ -13,6 +13,10 @@ export default function Orders() {
         Open my library →
       </a>
       <h2>My sandbox orders</h2>
+      <p>
+        Paddle sends billing receipts. Use this page or My Library to open a
+        saved test purchase. <a href="/help#receipt-and-download">Receipt and download help</a>
+      </p>
       <SandboxOrders />
       <h2>Need help?</h2>
       <p>

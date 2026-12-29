@@ -120,10 +120,9 @@ export default function Lab() {
         <details>
           <summary>How will I receive the files?</summary>
           <p>
-            Once sales open, download instructions will go to your checkout
-            email after payment is confirmed.{" "}
-            <Link href="/help">View download help</Link> if a receipt is
-            missing.
+            In test mode, Paddle sends the receipt and Hassaan Editions offers
+            the sample ZIP on the checkout confirmation page.{" "}
+            <Link href="/help#receipt-and-download">Receipt and download help</Link>
           </p>
         </details>
         <details>

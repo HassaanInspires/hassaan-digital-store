@@ -209,7 +209,11 @@ export function SandboxCheckout({
             ) : (
               <p>Download delivery is being set up. Check the Paddle dashboard for the test transaction.</p>
             )}
-            <p><Link href="/library">Open My Library →</Link></p>
+            <p>Paddle sends the billing receipt. Get your sample ZIP from this page.</p>
+            <nav aria-label="After test checkout" className="flex flex-wrap gap-4 mt-4">
+              <Link href="/library#test-purchases">Open My Library</Link>
+              <Link href="/help#receipt-and-download">Receipt and download help</Link>
+            </nav>
             <button className="hk-pill" type="button" onClick={() => {
               try { sessionStorage.removeItem("editions-test-order"); } catch {}
               window.location.reload();

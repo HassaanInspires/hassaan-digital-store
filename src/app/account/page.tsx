@@ -15,6 +15,7 @@ export default function Account() {
       ) : user ? (
         <>
           <p>Signed in as {user.email}</p>
+          <p><a href="/checkout/sandbox">Start a test checkout</a></p>
           <button
             className="hk-pill"
             onClick={async () => {

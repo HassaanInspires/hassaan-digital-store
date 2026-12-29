@@ -22,6 +22,18 @@ export default function Help() {
         with JavaScript enabled. If your phone only shows a static preview, open
         the sample in your browser instead of a file manager.
       </p>
+      <h2 id="receipt-and-download">Test receipts and downloads</h2>
+      <p>
+        <strong>Billing receipt.</strong> Check for the receipt from Paddle
+        after the test payment. It confirms the transaction.
+      </p>
+      <p>
+        <strong>Workbook ZIP.</strong> In the same checkout tab, select{" "}
+        <strong>Download test ZIP</strong> under <strong>Test checkout complete</strong>.
+        If you signed in before checkout, select{" "}
+        <a href="/library#test-purchases">Open My Library</a> and then{" "}
+        <strong>Save to my library</strong> to access the test order later.
+      </p>
       <h2>How the full workbook works</h2>
       <ol>
         <li>Save the ZIP to your device and extract all files.</li>
