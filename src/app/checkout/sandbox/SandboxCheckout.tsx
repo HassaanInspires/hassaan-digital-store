@@ -197,21 +197,24 @@ export function SandboxCheckout({
         )}
         {state === "completed" && (
           <section className="orderBox">
+            <p className="storeMeta">Sandbox order</p>
             <h2>Test checkout complete</h2>
             {deliveryReady && transactionId ? (
               <>
-                <p>Download the sample ZIP after the store verifies the test payment.</p>
+                <h3>Download your sample</h3>
+                <p>We verify the test payment when you request the ZIP.</p>
                 <button className="hk-dark" type="button" onClick={download} disabled={downloading}>
                   {downloading ? "Verifying…" : "Download test ZIP"}
                 </button>
                 <p role="status">{downloadMessage}</p>
               </>
             ) : (
-              <p>Download delivery is being set up. Check the Paddle dashboard for the test transaction.</p>
+              <p>Download delivery is unavailable in this environment. The workbook page still has a free sample.</p>
             )}
-            <p>Paddle sends the billing receipt. Get your sample ZIP from this page.</p>
-            <nav aria-label="After test checkout" className="flex flex-wrap gap-4 mt-4">
-              <Link href="/library#test-purchases">Open My Library</Link>
+            <h3>Find your receipt and order</h3>
+            <p>Paddle emails the billing receipt. If you signed in before checkout, open My Library to save your test order.</p>
+            <nav aria-label="After test checkout" className="storeActions mt-4">
+              <Link className="hk-pill" href="/library#test-purchases">Open My Library</Link>
               <Link href="/help#receipt-and-download">Receipt and download help</Link>
             </nav>
             <button className="hk-pill" type="button" onClick={() => {

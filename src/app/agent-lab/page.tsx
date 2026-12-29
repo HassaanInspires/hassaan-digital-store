@@ -3,73 +3,33 @@ import { Poster } from "@/components/Shop";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Agent Reliability Lab | Muhammad Hassaan Khan",
+  title: "Agent Reliability Lab · Hassaan Editions",
 };
 export default function Lab() {
   return (
-    <main className="pt-8 pb-16 px-6 text-zinc-950">
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12">
-        <div>
-          <Poster id={0} />
-          <p className="mt-5">
-            <Link href="/catalog">← Back to the collection</Link>
+    <main className="hk-wrap labPage">
+      <Link className="storeLink" href="/catalog">← Back to shop</Link>
+      <div className="labMasthead">
+        <div className="labIntro">
+          <p className="storeMeta">Interactive workbook</p>
+          <h1>Agent Reliability Lab</h1>
+          <p className="labLead">
+            Practice the tough calls an AI agent makes when a tool fails,
+            the information is stale, or a customer is waiting.
           </p>
-        </div>
-        <div className="space-y-5 self-center">
-          <p className="text-zinc-600 font-semibold">
-            By Muhammad Hassaan Khan
-          </p>
-          <h1 className="text-4xl sm:text-5xl tracking-tighter font-bold">
-            Agent Reliability Lab
-          </h1>
-          <Save href="/agent-lab" />
-          <p className="text-lg leading-relaxed text-zinc-600">
-            When a tool times out, should your agent retry? Practice decisions
-            about permissions, stale data and failed actions before they affect
-            a customer.
-          </p>
-          <ul className="space-y-2 list-disc pl-5">
-            <li>
-              12 interactive scenarios with explanations and pass conditions
-            </li>
-            <li>Downloadable score report and a CSV evaluation matrix</li>
-            <li>
-              Offline ZIP for one user. Open in a browser with JavaScript
-              enabled.
-            </li>
-          </ul>
-          <div className="flex flex-wrap gap-4 items-center">
-            <a
-              className="rounded-full px-5 py-3 bg-[#f6e2cb] font-semibold text-zinc-950"
-              href="/agent-lab-sample.html"
-            >
-              Try two free cases
-            </a>
-            <a
-              download
-              href="/agent-lab-sample.html"
-              className="underline underline-offset-4"
-            >
-              Download sample
-            </a>
+          <div className="storeActions">
+            <a className="hk-dark" href="/agent-lab-sample.html">Try 2 free cases</a>
+            <Save href="/agent-lab" />
           </div>
-          <div className="flex flex-wrap gap-3 justify-between items-center border-t border-zinc-200 pt-4">
-            <strong id="purchase" className="text-xl">
-              $9 USD
-            </strong>
-            <Link className="hk-dark" href="/checkout/sandbox">
-              Try test checkout
-            </Link>
-          </div>
-
-          <p className="text-sm text-zinc-600">
-            One-time personal license. Paid sales have not opened. Use only test cards in the sandbox.{" "}
-            <Link className="underline" href="/refunds">
-              Refunds and support
-            </Link>
-          </p>
+          <p className="labSampleNote">Opens in your browser. No sign-in needed.</p>
         </div>
+        <Poster id={0} />
       </div>
+      <section className="labFacts" aria-label="Workbook details">
+        <div><strong>12 practice cases</strong><span>Explanations and pass conditions</span></div>
+        <div><strong>HTML + CSV</strong><span>Offline workbook and evaluation matrix</span></div>
+        <div><strong>$9 USD</strong><span>One-time personal license · Coming soon</span></div>
+      </section>
       <section className="labContent">
         <div className="grid md:grid-cols-2 gap-6 md:gap-12">
           <div>
@@ -120,9 +80,9 @@ export default function Lab() {
         <details>
           <summary>How will I receive the files?</summary>
           <p>
-            In test mode, Paddle sends the receipt and Hassaan Editions offers
-            the sample ZIP on the checkout confirmation page.{" "}
-            <Link href="/help#receipt-and-download">Receipt and download help</Link>
+            The full workbook will be a digital download. You can{" "}
+            <a href="/agent-lab-sample.html" download>download the free sample</a>{" "}
+            today. See <Link href="/help">Download help</Link> for device instructions.
           </p>
         </details>
         <details>

@@ -9,14 +9,16 @@ export default function SandboxCheckoutPage() {
     <main className="paper copy">
       <Link href="/agent-lab">← Back to workbook</Link>
       <h1>Test checkout</h1>
-      <p className="orderState"><strong>Sandbox only.</strong> This checkout accepts Paddle test cards. It will not charge real money or buy the full workbook.</p>
-      <div className="orderBox">
-        <h2>Agent Reliability Lab</h2>
-        <p>One-time personal license · $9 USD base price</p>
-        <p>The checkout shows the final amount, including any test tax.</p>
-      </div>
-      <p><Link href="/refunds">Refund Policy</Link></p>
-      <p>To save the test order to your library, <Link href="/account"><b>sign in first</b></Link> and reopen checkout.</p>
+      <p className="orderState"><strong>Test cards only.</strong> This checkout uses Paddle’s sandbox. No real money is charged.</p>
+      <section className="checkoutProduct" aria-label="Test order summary">
+        <div>
+          <h2>Agent Reliability Lab</h2>
+          <p>One-time personal license · Test ZIP</p>
+        </div>
+        <strong>$9 USD</strong>
+      </section>
+      <p>Any test tax appears in the total. <Link href="/refunds">Refund policy</Link></p>
+      <p>To save a test order to My Library, <Link href="/account">sign in</Link> before starting checkout.</p>
       <SandboxCheckout
         token={checkoutToken}
         priceId={sandboxPrice}

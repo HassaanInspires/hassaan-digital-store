@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   if (
     slugs.length !== 1 ||
     slugs[0] !== "agent-reliability-lab" ||
-    process.env.VERCEL_ENV === "production"
+    process.env.NODE_ENV !== "development"
   )
     return closed();
   try {

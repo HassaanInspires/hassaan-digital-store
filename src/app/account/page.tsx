@@ -63,7 +63,6 @@ export default function Account() {
         <>
           <p>Signed in as {user.email}</p>
           <p><a className="hk-dark" href="/library">Continue to my library</a></p>
-          <p><a href="/checkout/sandbox">Start a test checkout</a></p>
           <button
             className="hk-pill"
             onClick={async () => {

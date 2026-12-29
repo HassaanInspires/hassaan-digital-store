@@ -6,7 +6,6 @@ import {
   Heart,
   ShoppingBag,
   Search,
-  ArrowDown,
   ArrowUpRight,
   ArrowDownUp,
   BookOpen,
@@ -105,7 +104,6 @@ export function Poster({ id }: { id: number }) {
   return (
     <div className={"poster cover" + id} aria-hidden="true">
       <div className="book">
-        <span>HE &nbsp; / &nbsp; 0{id + 1}</span>
         <b>
           {
             [
@@ -126,19 +124,21 @@ function Hero() {
     <>
       <section className="studioHero">
         <div>
-          <small>INDEPENDENT DIGITAL STORE</small>
+          <small>AI AGENT LEARNING RESOURCES</small>
           <h1>
-            Digital tools for
+            Build better
             <br />
-            <i>curious minds.</i>
+            <i>AI agents.</i>
           </h1>
           <p>
-            Short reads, practical templates and hands-on workbooks for building
-            better AI agents.
+            Practice the decisions an AI agent makes when tools fail, information changes, or a customer needs a clear answer.
           </p>
-          <a className="hk-dark" href="#products">
-            Explore the shop <ArrowDown size={17} />
-          </a>
+          <div className="storeActions">
+            <Link className="hk-dark" href="/agent-lab">
+              Explore the workbook <ArrowUpRight size={17} />
+            </Link>
+            <Link className="storeLink" href="/read">Read the free ebook</Link>
+          </div>
         </div>
         <a
           className="photo"
@@ -250,6 +250,9 @@ export function Header({
       >
         <Search size={21} />
       </button>
+      <a className="storeLibrary" href="/library" aria-label="My Library">
+        <BookOpen size={21} />
+      </a>
       <a className="heart" aria-label="Favorites" href="/favorites">
         <Heart size={21} fill={fav.list.length ? "currentColor" : "none"} />
       </a>
@@ -301,6 +304,7 @@ export function Header({
         ) : mode === "Menu" ? (
           <div className="grid gap-5 py-6">
             {links}
+            <a href="/orders">Orders and downloads</a>
             <a href="/account">Account</a>
             <a href="/contact">Contact support</a>
             <a href="/favorites">Favorites</a>
@@ -387,95 +391,129 @@ export function Shop({
   const icons = [LayoutGrid, Layers, BookOpen, NotebookPen, FileText, Gift];
   return (
     <main className="hk-wrap hk-shop">
-      {home && <Hero />}
-      <section id="products">
-        <div className="hk-row">
-          <h2>{home ? "The collection" : "All products"}</h2>
-          <label className="sort">
-            <ArrowDownUp size={16} />
-            <select
-              aria-label="Sort products"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-            >
-              <option>Featured</option>
-              <option>Lowest price</option>
-              <option>Highest price</option>
-            </select>
-          </label>
-        </div>
-        <div className="hk-filters">
-          <small>BROWSE BY TYPE</small>
-          {["All", ...new Set(items.map((x) => x.kind)), "Free"].map((c, i) => {
-            const Icon = icons[i] || Gift;
-            return (
-              <button
-                key={c}
-                aria-pressed={c === cat}
-                className="hk-pill"
-                onClick={() => setCat(c)}
-              >
-                <Icon size={16} />
-                {c === "All" ? "All products" : c}
-              </button>
-            );
-          })}
-        </div>
-        <div className="hk-grid">
-          {shown.map((x) => {
-            const index = allItems.findIndex((i) => i.href === x.href),
-              active = saved.list.includes(x.href);
-            return (
-              <article key={x.href}>
-                <a href={x.href}>
-                  <Poster id={index % 4} />
-                  <div className="cardInfo">
-                    <small>
-                      {["Workbook", "Ebook", "Template", "Guide"][index] ||
-                        x.kind}
-                    </small>
-                    <div className="title">
-                      <span>{x.title}</span>
-                      <strong>{x.price ? "$" + x.price : "Free"}</strong>
+      {home && (
+        <>
+          <Hero />
+          <section className="featuredShelf" aria-labelledby="featured-heading">
+            <div className="hk-row">
+              <h2 id="featured-heading">Start here</h2>
+              <Link className="storeLink" href="/catalog">View all products <ArrowUpRight size={16} /></Link>
+            </div>
+            <div className="featuredGrid">
+              {items.filter(({ href }) => href === "/agent-lab" || href === "/read").map((item) => {
+                const workbook = item.href === "/agent-lab";
+                return (
+                  <article key={item.href} className="featuredProduct">
+                    <Poster id={workbook ? 0 : 1} />
+                    <div>
+                      <p className="storeMeta">{workbook ? "Interactive workbook" : "Free ebook"}</p>
+                      <h3>{item.title}</h3>
+                      <p>{workbook
+                        ? "Work through 12 cases on permissions, approvals and failed actions."
+                        : "A tea-stall story about checking stock and placing orders."}</p>
+                      <Link className="storeLink" href={item.href}>
+                        {workbook ? "View workbook" : "Read online"} <ArrowUpRight size={16} />
+                      </Link>
                     </div>
-                    <p>{x.format}</p>
-                    <div className="productLink">
-                      {[
-                        "Try two free cases",
-                        "Read the free ebook",
-                        "Preview planner",
-                        "Open checklist",
-                      ][index] || "View details"}
-                      <ArrowUpRight size={16} />
-                    </div>
-                  </div>
-                </a>
-                <button
-                  aria-pressed={active}
-                  aria-label={"Save " + x.title}
-                  className="hk-save"
-                  onClick={() => saved.change(x.href)}
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        </>
+      )}
+      {!home && (
+        <>
+          <section id="products">
+            <div className="hk-row">
+              <h2>All products</h2>
+              <label className="sort">
+                <ArrowDownUp size={16} />
+                <select
+                  aria-label="Sort products"
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
                 >
-                  <Heart fill={active ? "currentColor" : "none"} size={18} />
-                </button>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-      <aside className="start">
-        <BookOpen />
-        <div>
-          <h2>New to AI agents?</h2>
-          <p>
-            Start with a tea stall, a request for seven cups and only five cups
-            in stock.
-          </p>
-        </div>
-        <a href="/read">
-          Read the story <ArrowUpRight size={17} />
-        </a>
-      </aside>
+                  <option>Featured</option>
+                  <option>Lowest price</option>
+                  <option>Highest price</option>
+                </select>
+              </label>
+            </div>
+            <div className="hk-filters">
+              <small>BROWSE BY TYPE</small>
+              {["All", ...new Set(items.map((x) => x.kind)), "Free"].map((c, i) => {
+                const Icon = icons[i] || Gift;
+                return (
+                  <button
+                    key={c}
+                    aria-pressed={c === cat}
+                    className="hk-pill"
+                    onClick={() => setCat(c)}
+                  >
+                    <Icon size={16} />
+                    {c === "All" ? "All products" : c}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="hk-grid">
+              {shown.map((x) => {
+                const index = allItems.findIndex((i) => i.href === x.href),
+                  active = saved.list.includes(x.href);
+                return (
+                  <article key={x.href}>
+                    <a href={x.href}>
+                      <Poster id={index % 4} />
+                      <div className="cardInfo">
+                        <small>
+                          {["Workbook", "Ebook", "Template", "Guide"][index] ||
+                            x.kind}
+                        </small>
+                        <div className="title">
+                          <span>{x.title}</span>
+                          <strong>{x.price ? "$" + x.price + " USD" : "Free"}</strong>
+                        </div>
+                        <p>{x.format}</p>
+                        <div className="productLink">
+                          {[
+                            "Try two free cases",
+                            "Read the free ebook",
+                            "Preview planner",
+                            "Open checklist",
+                          ][index] || "View details"}
+                          <ArrowUpRight size={16} />
+                        </div>
+                      </div>
+                    </a>
+                    <button
+                      aria-pressed={active}
+                      aria-label={"Save " + x.title}
+                      className="hk-save"
+                      onClick={() => saved.change(x.href)}
+                    >
+                      <Heart fill={active ? "currentColor" : "none"} size={18} />
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+          <aside className="start">
+            <BookOpen />
+            <div>
+              <h2>New to AI agents?</h2>
+              <p>
+                Start with a tea stall, a request for seven cups and only five cups
+                in stock.
+              </p>
+            </div>
+            <a href="/read">
+              Read the story <ArrowUpRight size={17} />
+            </a>
+          </aside>
+        </>
+      )}
     </main>
   );
 }

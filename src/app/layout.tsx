@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Digital workbooks, templates and developer guides by Muhammad Hassaan Khan.",
     url: "https://store.muhammadhassaankhan.com",
-    siteName: "Muhammad Hassaan Khan Store",
+    siteName: "Hassaan Editions",
     locale: "en_US",
     type: "website",
   },
@@ -68,7 +68,7 @@ export default async function RootLayout({
         <Session>
           <Header
             items={products}
-            preview={process.env.VERCEL_ENV !== "production"}
+            preview={process.env.NODE_ENV === "development"}
           />
           {children}
         </Session>
